@@ -10859,353 +10859,648 @@ content: `
   title: "KIDUNG",
   content: `
   <style>
-/* Sembunyikan judul otomatis KIDUNG di atas background */
-h1:has(~ #kidung-holo),
-h2:has(~ #kidung-holo),
-h3:has(~ #kidung-holo) {
+  /* Sembunyikan judul otomatis KIDUNG di atas background */
+  h1:has(~ #kidung-holo),
+  h2:has(~ #kidung-holo),
+  h3:has(~ #kidung-holo),
+  #content h1:has(+ #kidung-holo),
+  #content h2:has(+ #kidung-holo) {
     display: none !important;
-}
-  
-  /* Sembunyikan judul otomatis di luar kontainer KIDUNG */
-#content h1:has(+ #kidung-holo),
-#content h2:has(+ #kidung-holo) {
-    display: none !important;
-}
-#kidung-holo {
-    margin-top: 0 !important;
-}
+  }
+
   #kidung-holo {
-    --cyan: #65f4ff;
-    --gold: #f5d58b;
+    --cyan: #00f5ff;
+    --blue: #2979ff;
+    --violet: #9d4edd;
+    --gold: #ffd166;
+    --bg-deep: #030814;
+    --panel-bg: rgba(9, 20, 42, 0.72);
+    --border-holo: rgba(0, 245, 255, 0.35);
+
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: 25px;
-    border-radius: 24px;
-    color: #fff;
+    margin-top: 0 !important;
+    padding: 30px 24px 26px;
+    border-radius: 26px;
+    color: #f0f8ff;
     background:
-      radial-gradient(ellipse at 15% 10%,rgba(0,225,255,.22),transparent 38%),
-      radial-gradient(ellipse at 90% 85%,rgba(150,65,255,.25),transparent 40%),
-      linear-gradient(135deg,#071326,#111d3b 55%,#21143e);
-    border: 1px solid rgba(101,244,255,.4);
-    box-shadow: 0 0 25px rgba(0,220,255,.16),
-                inset 0 0 35px rgba(95,120,255,.10);
+      radial-gradient(circle at 50% 0%, rgba(0, 245, 255, 0.18), transparent 48%),
+      radial-gradient(circle at 85% 90%, rgba(157, 78, 221, 0.22), transparent 45%),
+      radial-gradient(circle at 12% 75%, rgba(41, 121, 255, 0.18), transparent 45%),
+      linear-gradient(160deg, #020611 0%, #071329 52%, #0c0d24 100%);
+    border: 1px solid rgba(0, 245, 255, 0.45);
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.65),
+      0 0 30px rgba(0, 245, 255, 0.18),
+      inset 0 0 40px rgba(0, 245, 255, 0.08);
     font-family: inherit;
+    perspective: 1200px;
   }
 
   #kidung-holo * {
     box-sizing: border-box;
   }
 
-  #kidung-holo .kh-grid {
-    position:absolute;
-    inset:0;
-    z-index:-1;
-    opacity:.20;
-    pointer-events:none;
+  /* === BACKGROUND ROBOTIC AI & HOLOGRAM 3D === */
+  /* 1. Lantai Grid Perspektif 3D Bergerak */
+  #kidung-holo .kh-floor-3d {
+    position: absolute;
+    left: -30%;
+    right: -30%;
+    bottom: -35%;
+    height: 75%;
+    z-index: -3;
+    pointer-events: none;
     background-image:
-      linear-gradient(rgba(101,244,255,.15) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(101,244,255,.15) 1px,transparent 1px);
-    background-size:38px 38px;
-    animation: khGrid 12s linear infinite;
+      linear-gradient(to right, rgba(0, 245, 255, 0.22) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 245, 255, 0.22) 1px, transparent 1px);
+    background-size: 42px 42px;
+    transform: rotateX(68deg);
+    transform-origin: center bottom;
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 15%, transparent 85%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 15%, transparent 85%);
+    animation: khFloorMove 4s linear infinite;
   }
 
-  #kidung-holo .kh-glow {
-    position:absolute;
-    width:260px;
-    height:260px;
-    border-radius:50%;
-    filter:blur(75px);
-    opacity:.27;
-    pointer-events:none;
-    z-index:-1;
-    animation:khGlow 8s ease-in-out infinite alternate;
+  /* 2. Sirkuit Neural / Robotic Hex Matrix */
+  #kidung-holo .kh-circuit-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    opacity: 0.24;
+    pointer-events: none;
+    background-image:
+      radial-gradient(rgba(0, 245, 255, 0.45) 1px, transparent 1px),
+      radial-gradient(rgba(157, 78, 221, 0.45) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
   }
 
-  #kidung-holo .kh-glow-one {
-    top:-120px;
-    left:-80px;
-    background:#00eaff;
+  /* 3. Laser Scanline Hologram */
+  #kidung-holo .kh-scanbeam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 110px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(0, 245, 255, 0.04) 55%,
+      rgba(0, 245, 255, 0.22) 96%,
+      rgba(255, 255, 255, 0.55) 100%
+    );
+    animation: khScanBeam 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
-  #kidung-holo .kh-glow-two {
-    bottom:-140px;
-    right:-70px;
-    background:#a855f7;
-    animation-delay:-4s;
+  /* 4. Sudut HUD Robotik */
+  #kidung-holo .kh-hud-corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    z-index: 2;
+    border-color: var(--cyan);
+    opacity: 0.85;
+  }
+  #kidung-holo .kh-tl { top: 12px; left: 12px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 8px; }
+  #kidung-holo .kh-tr { top: 12px; right: 12px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 8px; }
+  #kidung-holo .kh-bl { bottom: 12px; left: 12px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 8px; }
+  #kidung-holo .kh-br { bottom: 12px; right: 12px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 8px; }
+
+  /* Bar Status AI di Atas */
+  #kidung-holo .kh-ai-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 14px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    background: rgba(0, 245, 255, 0.06);
+    border: 1px solid rgba(0, 245, 255, 0.28);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: var(--cyan);
+    text-transform: uppercase;
   }
 
+  #kidung-holo .kh-ai-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #kidung-holo .kh-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00ff9d;
+    box-shadow: 0 0 10px #00ff9d, 0 0 20px #00ff9d;
+    animation: khDotBlink 1.6s ease-in-out infinite;
+  }
+
+  #kidung-holo .kh-ai-code {
+    color: rgba(203, 224, 245, 0.75);
+    font-family: monospace;
+    letter-spacing: 1px;
+  }
+
+  /* === HERO & GIROSKOP HOLOGRAM 3D === */
   #kidung-holo .kh-hero {
-    position:relative;
-    text-align:center;
-    padding:25px 12px 30px;
+    position: relative;
+    text-align: center;
+    padding: 10px 10px 24px;
   }
 
-  #kidung-holo .kh-emblem {
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width:88px;
-    height:88px;
-    border-radius:50%;
-    font-size:38px;
-    margin-bottom:18px;
-    background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(101,244,255,.05));
-    border:1px solid rgba(101,244,255,.65);
-    box-shadow:0 0 18px rgba(101,244,255,.4),
-               inset 0 0 20px rgba(101,244,255,.15);
-    animation:khFloat 4s ease-in-out infinite;
+  #kidung-holo .kh-gyro-stage {
+    position: relative;
+    width: 126px;
+    height: 126px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+  }
+
+  #kidung-holo .kh-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  #kidung-holo .kh-ring-1 {
+    border: 2px dashed rgba(0, 245, 255, 0.65);
+    box-shadow: 0 0 18px rgba(0, 245, 255, 0.25);
+    animation: khSpinCW 14s linear infinite;
+  }
+
+  #kidung-holo .kh-ring-2 {
+    inset: 10px;
+    border: 2px solid transparent;
+    border-top-color: var(--gold);
+    border-bottom-color: var(--cyan);
+    animation: khSpinCCW 8s linear infinite;
+  }
+
+  #kidung-holo .kh-ring-3 {
+    inset: 20px;
+    border: 1px solid rgba(157, 78, 221, 0.75);
+    box-shadow: inset 0 0 15px rgba(157, 78, 221, 0.4);
+    animation: khGyroTilt 5s ease-in-out infinite alternate;
+  }
+
+  #kidung-holo .kh-emblem-core {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    background: radial-gradient(circle at 30% 30%, rgba(0, 245, 255, 0.35), rgba(10, 25, 55, 0.9));
+    border: 1.5px solid rgba(0, 245, 255, 0.85);
+    box-shadow:
+      0 0 25px rgba(0, 245, 255, 0.55),
+      inset 0 0 18px rgba(0, 245, 255, 0.35);
+    animation: khFloatCore 3.5s ease-in-out infinite;
+  }
+
+  /* Proyektor Sinar Bawah Emblem */
+  #kidung-holo .kh-holo-base {
+    width: 90px;
+    height: 12px;
+    margin: -10px auto 16px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0, 245, 255, 0.65), transparent 72%);
+    filter: blur(2px);
+    animation: khBasePulse 3.5s ease-in-out infinite;
   }
 
   #kidung-holo .kh-caption {
-    font-size:11px;
-    letter-spacing:5px;
-    color:var(--cyan);
-    font-weight:800;
-    margin-bottom:12px;
-    text-shadow:0 0 12px rgba(101,244,255,.7);
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 6px;
+    background: rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(0, 245, 255, 0.35);
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-shadow: 0 0 10px rgba(0, 245, 255, 0.8);
   }
 
   #kidung-holo .kh-title {
-    font-size:clamp(25px,5vw,39px);
-    line-height:1.2;
-    font-weight:950;
-    letter-spacing:3px;
-    margin:0;
-    color:#fff;
-    text-shadow:0 0 8px rgba(101,244,255,.9),
-                0 0 24px rgba(101,244,255,.5),
-                0 0 45px rgba(120,90,255,.45);
+    font-size: clamp(26px, 5.2vw, 42px);
+    line-height: 1.15;
+    font-weight: 950;
+    letter-spacing: 4px;
+    margin: 0;
+    background: linear-gradient(90deg, #ffffff 0%, #7df9ff 48%, #ffd166 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 18px rgba(0, 245, 255, 0.45));
   }
 
   #kidung-holo .kh-line {
-    width:115px;
-    height:3px;
-    margin:18px auto;
-    border-radius:20px;
-    background:linear-gradient(90deg,transparent,var(--cyan),#fff,var(--gold),transparent);
-    box-shadow:0 0 14px var(--cyan);
+    width: 150px;
+    height: 2px;
+    margin: 16px auto;
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--gold), var(--cyan), transparent);
+    box-shadow: 0 0 14px var(--cyan);
   }
 
   #kidung-holo .kh-desc {
-    max-width:650px;
-    margin:auto;
-    color:#d6e7f5;
-    font-size:13px;
-    line-height:1.9;
+    max-width: 640px;
+    margin: 0 auto;
+    color: #cbe0f5;
+    font-size: 13px;
+    line-height: 1.85;
   }
 
+  /* === MOTTO PANEL === */
   #kidung-holo .kh-motto {
-    text-align:center;
-    margin:0 auto 28px;
-    padding:16px 12px;
-    border:1px solid rgba(101,244,255,.28);
-    border-radius:14px;
-    background:linear-gradient(110deg,rgba(101,244,255,.10),rgba(255,255,255,.035),rgba(168,85,247,.10));
-    box-shadow:inset 0 0 20px rgba(101,244,255,.06);
+    position: relative;
+    text-align: center;
+    margin: 0 auto 26px;
+    padding: 15px 16px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, rgba(0, 245, 255, 0.08), rgba(12, 24, 52, 0.78), rgba(157, 78, 221, 0.12));
+    border: 1px solid rgba(0, 245, 255, 0.32);
+    box-shadow: inset 0 0 24px rgba(0, 245, 255, 0.08);
   }
 
   #kidung-holo .kh-motto-main {
-    color:var(--gold);
-    font-size:12px;
-    font-weight:900;
-    letter-spacing:2px;
-    line-height:1.8;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    line-height: 1.7;
+    text-shadow: 0 0 12px rgba(255, 209, 102, 0.4);
   }
 
   #kidung-holo .kh-motto-sub {
-    margin-top:6px;
-    color:#c7d6e9;
-    font-size:12px;
-    line-height:1.7;
+    margin-top: 5px;
+    color: #b8d0e8;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  /* === HEADER NAVIGASI & QUICK TABS === */
+  #kidung-holo .kh-nav-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
   }
 
   #kidung-holo .kh-heading {
-    color:var(--cyan);
-    font-size:13px;
-    font-weight:900;
-    letter-spacing:3px;
-    margin:0 0 16px;
-    text-shadow:0 0 12px rgba(101,244,255,.55);
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin: 0;
+    text-shadow: 0 0 12px rgba(0, 245, 255, 0.65);
   }
 
+  #kidung-holo .kh-heading-sub {
+    font-size: 10px;
+    color: #8fb3d9;
+    letter-spacing: 1.5px;
+    font-family: monospace;
+  }
+
+  /* === GRID KARTU INTERAKTIF 3D === */
   #kidung-holo .kh-cards {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:15px;
-    perspective:1000px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    transform-style: preserve-3d;
+  }
+
+  /* Kartu terakhir penuh 2 kolom di desktop agar simetris & megah */
+  #kidung-holo .kh-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   #kidung-holo .kh-card {
-    position:relative;
-    min-width:0;
-    min-height:174px;
-    padding:19px;
-    border-radius:17px;
-    overflow:hidden;
-    cursor:pointer;
-    background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.035));
-    border:1px solid rgba(160,225,255,.3);
-    box-shadow:0 10px 25px rgba(0,0,0,.24),
-               inset 0 1px 0 rgba(255,255,255,.17);
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
-    transform-style:preserve-3d;
-    transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+    --accent: #00f5ff;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    padding: 20px;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    background: linear-gradient(155deg, rgba(16, 36, 72, 0.78), rgba(7, 15, 34, 0.88));
+    border: 1px solid rgba(0, 245, 255, 0.28);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transform-style: preserve-3d;
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease,
+      border-color 0.35s ease;
   }
 
+  /* Garis Energi Atas Kartu */
   #kidung-holo .kh-card::before {
-    content:"";
-    position:absolute;
-    top:-80%;
-    left:-65%;
-    width:65%;
-    height:260%;
-    transform:rotate(28deg);
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
-    transition:left .7s ease;
-    pointer-events:none;
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.85;
+  }
+
+  /* Sapuan Cahaya Hologram saat Hover */
+  #kidung-holo .kh-card::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -80%;
+    width: 60%;
+    height: 300%;
+    transform: rotate(25deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    transition: left 0.65s ease;
+    pointer-events: none;
   }
 
   #kidung-holo .kh-card:hover {
-    transform:translateY(-8px) rotateX(4deg) rotateY(-3deg);
-    border-color:rgba(101,244,255,.8);
-    box-shadow:0 17px 35px rgba(0,0,0,.35),
-               0 0 22px rgba(101,244,255,.22),
-               inset 0 0 22px rgba(101,244,255,.08);
+    transform: translateY(-7px) rotateX(5deg) rotateY(-4deg) scale(1.01);
+    border-color: var(--accent);
+    box-shadow:
+      0 20px 38px rgba(0, 0, 0, 0.55),
+      0 0 24px color-mix(in srgb, var(--accent) 42%, transparent),
+      inset 0 0 22px color-mix(in srgb, var(--accent) 16%, transparent);
   }
 
-  #kidung-holo .kh-card:hover::before {
-    left:130%;
+  #kidung-holo .kh-card:hover::after {
+    left: 145%;
+  }
+
+  #kidung-holo .kh-card:active {
+    transform: translateY(-2px) scale(0.985);
+  }
+
+  /* Baris Atas Kartu: Ikon + Kode Modul AI */
+  #kidung-holo .kh-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    transform: translateZ(20px);
   }
 
   #kidung-holo .kh-icon {
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:48px;
-    height:48px;
-    border-radius:13px;
-    margin-bottom:14px;
-    font-size:25px;
-    background:rgba(101,244,255,.10);
-    border:1px solid rgba(101,244,255,.35);
-    box-shadow:0 0 16px rgba(101,244,255,.12);
-    transform:translateZ(22px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 24px;
+    background: color-mix(in srgb, var(--accent) 16%, rgba(8, 20, 44, 0.9));
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 28%, transparent);
+    transition: transform 0.35s ease;
+  }
+
+  #kidung-holo .kh-card:hover .kh-icon {
+    transform: scale(1.1) rotate(-5deg);
+  }
+
+  #kidung-holo .kh-module-tag {
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent);
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   }
 
   #kidung-holo .kh-card-title {
-    font-size:15px;
-    font-weight:950;
-    letter-spacing:1.4px;
-    margin-bottom:8px;
-    color:#fff;
-    transform:translateZ(18px);
+    font-size: 16px;
+    font-weight: 950;
+    letter-spacing: 1.6px;
+    margin-bottom: 7px;
+    color: #ffffff;
+    transform: translateZ(16px);
   }
 
   #kidung-holo .kh-card-desc {
-    font-size:11px;
-    line-height:1.8;
-    color:#cbd9eb;
-    transform:translateZ(12px);
+    font-size: 12px;
+    line-height: 1.75;
+    color: #c2d7ec;
+    margin-bottom: 16px;
+    transform: translateZ(12px);
   }
 
-  #kidung-holo .kh-link {
-    display:inline-block;
-    margin-top:13px;
-    color:var(--cyan);
-    font-size:10px;
-    font-weight:900;
-    letter-spacing:1px;
+  /* === TOMBOL CYBER FUTURISTIK MODERN === */
+  #kidung-holo .kh-cyber-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, rgba(10, 24, 52, 0.9)), rgba(12, 28, 60, 0.85));
+    border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    transform: translateZ(24px);
   }
 
-  #kidung-holo .kh-renungan {border-left:3px solid #e8c778;}
-  #kidung-holo .kh-nasionalis {border-left:3px solid #ff687c;}
-  #kidung-holo .kh-kepaskibraan {border-left:3px solid #5ef0b0;}
-  #kidung-holo .kh-permainan {border-left:3px solid #ffb65e;}
-  #kidung-holo .kh-memorial {border-left:3px solid #bba1ff;}
+  #kidung-holo .kh-btn-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: var(--accent);
+    color: #030917;
+    font-weight: 900;
+    font-size: 13px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
 
+  #kidung-holo .kh-card:hover .kh-cyber-btn {
+    background: color-mix(in srgb, var(--accent) 28%, rgba(10, 28, 62, 0.95));
+    border-color: var(--accent);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 40%, transparent);
+    color: #fff;
+  }
+
+  #kidung-holo .kh-card:hover .kh-btn-arrow {
+    transform: translateX(4px) scale(1.08);
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  /* Warna Aksen Tiap Kategori */
+  #kidung-holo .kh-renungan { --accent: #ffd166; }
+  #kidung-holo .kh-nasionalis { --accent: #ff5d73; }
+  #kidung-holo .kh-kepaskibraan { --accent: #00f5d4; }
+  #kidung-holo .kh-permainan { --accent: #ff9f1c; }
+  #kidung-holo .kh-memorial { --accent: #b583ff; }
+
+  /* === FOOTER === */
   #kidung-holo .kh-footer {
-    text-align:center;
-    margin-top:27px;
-    padding:19px 10px 5px;
-    border-top:1px solid rgba(101,244,255,.25);
+    text-align: center;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(0, 245, 255, 0.25);
   }
 
   #kidung-holo .kh-footer-title {
-    font-size:12px;
-    color:var(--gold);
-    font-weight:900;
-    letter-spacing:2px;
-    line-height:1.8;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    line-height: 1.7;
   }
 
   #kidung-holo .kh-footer-desc {
-    color:#cbd9eb;
-    font-size:11px;
-    line-height:1.8;
-    margin-top:7px;
+    color: #b4cce4;
+    font-size: 11px;
+    line-height: 1.75;
+    margin-top: 6px;
   }
 
-  @keyframes khFloat {
-    0%,100% {transform:translateY(0) rotateY(0deg);}
-    50% {transform:translateY(-9px) rotateY(12deg);}
+  /* === KEYFRAMES ANIMASI 3D === */
+  @keyframes khFloorMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 42px; }
   }
 
-  @keyframes khGlow {
-    from {transform:scale(.85) translate(0,0);}
-    to {transform:scale(1.2) translate(35px,20px);}
+  @keyframes khScanBeam {
+    0% { top: -120px; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
   }
 
-  @keyframes khGrid {
-    from {background-position:0 0;}
-    to {background-position:38px 38px;}
+  @keyframes khSpinCW {
+    from { transform: rotateZ(0deg) rotateX(24deg); }
+    to { transform: rotateZ(360deg) rotateX(24deg); }
   }
 
-  @media(max-width:600px) {
+  @keyframes khSpinCCW {
+    from { transform: rotateZ(360deg) rotateY(28deg); }
+    to { transform: rotateZ(0deg) rotateY(28deg); }
+  }
+
+  @keyframes khGyroTilt {
+    0% { transform: rotateX(45deg) rotateY(-25deg); }
+    100% { transform: rotateX(-45deg) rotateY(25deg); }
+  }
+
+  @keyframes khFloatCore {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-7px) scale(1.06); }
+  }
+
+  @keyframes khBasePulse {
+    0%, 100% { transform: scaleX(1); opacity: 0.75; }
+    50% { transform: scaleX(0.75); opacity: 0.35; }
+  }
+
+  @keyframes khDotBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  @media (max-width: 640px) {
     #kidung-holo {
-      padding:15px;
-      border-radius:17px;
+      padding: 20px 14px 18px;
+      border-radius: 20px;
     }
-
-    #kidung-holo .kh-hero {
-      padding:19px 5px 23px;
+    #kidung-holo .kh-ai-bar {
+      font-size: 9px;
+      letter-spacing: 1px;
+      padding: 6px 10px;
     }
-
     #kidung-holo .kh-cards {
-      grid-template-columns:1fr;
-      gap:11px;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
-
+    #kidung-holo .kh-card:last-child:nth-child(odd) {
+      grid-column: auto;
+    }
     #kidung-holo .kh-card {
-      min-height:145px;
-      padding:16px;
-    }
-
-    #kidung-holo .kh-caption {
-      letter-spacing:3px;
+      padding: 16px;
     }
   }
 
-  @media(prefers-reduced-motion:reduce) {
+  @media (prefers-reduced-motion: reduce) {
     #kidung-holo *,
     #kidung-holo *::before,
     #kidung-holo *::after {
-      animation:none !important;
-      transition:none !important;
+      animation: none !important;
+      transition: none !important;
     }
   }
   </style>
 
   <div id="kidung-holo">
-    <div class="kh-grid"></div>
-    <div class="kh-glow kh-glow-one"></div>
-    <div class="kh-glow kh-glow-two"></div>
+    <!-- Lapisan Background Robotic AI & Hologram 3D -->
+    <div class="kh-circuit-bg"></div>
+    <div class="kh-floor-3d"></div>
+    <div class="kh-scanbeam"></div>
 
+    <!-- Bingkai Sudut HUD Robotik -->
+    <span class="kh-hud-corner kh-tl"></span>
+    <span class="kh-hud-corner kh-tr"></span>
+    <span class="kh-hud-corner kh-bl"></span>
+    <span class="kh-hud-corner kh-br"></span>
+
+    <!-- Status Bar Robotic AI -->
+    <div class="kh-ai-bar">
+      <span class="kh-ai-status">
+        <span class="kh-pulse-dot"></span>
+        HOLO-CORE // ACTIVE
+      </span>
+      <span class="kh-ai-code">SYS.PSK-2026</span>
+    </div>
+
+    <!-- Hero dengan Giroskop Proyektor 3D -->
     <div class="kh-hero">
-      <div class="kh-emblem">🎖️</div>
+      <div class="kh-gyro-stage">
+        <div class="kh-ring kh-ring-1"></div>
+        <div class="kh-ring kh-ring-2"></div>
+        <div class="kh-ring kh-ring-3"></div>
+        <div class="kh-emblem-core">🎖️</div>
+      </div>
+      <div class="kh-holo-base"></div>
+
       <div class="kh-caption">THE SPIRIT OF PASKIBRA</div>
-      <div class="kh-title">KIDUNG PASKIBRA</div>
+      <h2 class="kh-title">KIDUNG PASKIBRA</h2>
       <div class="kh-line"></div>
       <p class="kh-desc">
         Kumpulan lagu, nyanyian, yel-yel, dan ungkapan kebersamaan
@@ -11214,6 +11509,7 @@ h3:has(~ #kidung-holo) {
       </p>
     </div>
 
+    <!-- Panel Motto -->
     <div class="kh-motto">
       <div class="kh-motto-main">
         SATU IRAMA • SATU SEMANGAT • SATU PENGABDIAN
@@ -11223,52 +11519,98 @@ h3:has(~ #kidung-holo) {
       </div>
     </div>
 
-    <div class="kh-heading">✦ JELAJAHI KIDUNG ✦</div>
+    <!-- Header Bagian Koleksi -->
+    <div class="kh-nav-header">
+      <div class="kh-heading">◈ MODUL KOLEKSI KIDUNG</div>
+      <div class="kh-heading-sub">[05 KATEGORI TERSEDIA]</div>
+    </div>
 
+    <!-- Kartu Kategori dengan Tombol Cyber Interaktif -->
     <div class="kh-cards">
 
-      <div class="kh-card kh-renungan"
+      <div class="kh-card kh-renungan" role="button" tabindex="0"
         onclick="(function(){var a=document.querySelectorAll('.h2-accordion');for(var i=0;i<a.length;i++){if(a[i].textContent.trim()==='Renungan'){a[i].click();return;}}})()">
-        <div class="kh-icon">🕊️</div>
-        <div class="kh-card-title">RENUNGAN</div>
-        <div class="kh-card-desc">Lagu refleksi, penghayatan, persahabatan, dan keteguhan hati.</div>
-        <div class="kh-link">BUKA KOLEKSI ↗</div>
+        <div>
+          <div class="kh-card-top">
+            <div class="kh-icon">🕊️</div>
+            <span class="kh-module-tag">MOD // 01</span>
+          </div>
+          <div class="kh-card-title">RENUNGAN</div>
+          <div class="kh-card-desc">Lagu refleksi, penghayatan, persahabatan, dan keteguhan hati.</div>
+        </div>
+        <div class="kh-cyber-btn">
+          <span>AKSES KOLEKSI</span>
+          <span class="kh-btn-arrow">↗</span>
+        </div>
       </div>
 
-      <div class="kh-card kh-nasionalis"
+      <div class="kh-card kh-nasionalis" role="button" tabindex="0"
         onclick="(function(){var a=document.querySelectorAll('.h2-accordion');for(var i=0;i<a.length;i++){if(a[i].textContent.trim()==='Nasionalis'){a[i].click();return;}}})()">
-        <div class="kh-icon">🇮🇩</div>
-        <div class="kh-card-title">NASIONALIS</div>
-        <div class="kh-card-desc">Lagu perjuangan, cinta tanah air, dan semangat persatuan Indonesia.</div>
-        <div class="kh-link">BUKA KOLEKSI ↗</div>
+        <div>
+          <div class="kh-card-top">
+            <div class="kh-icon">🇮🇩</div>
+            <span class="kh-module-tag">MOD // 02</span>
+          </div>
+          <div class="kh-card-title">NASIONALIS</div>
+          <div class="kh-card-desc">Lagu perjuangan, cinta tanah air, dan semangat persatuan Indonesia.</div>
+        </div>
+        <div class="kh-cyber-btn">
+          <span>AKSES KOLEKSI</span>
+          <span class="kh-btn-arrow">↗</span>
+        </div>
       </div>
 
-      <div class="kh-card kh-kepaskibraan"
+      <div class="kh-card kh-kepaskibraan" role="button" tabindex="0"
         onclick="(function(){var a=document.querySelectorAll('.h2-accordion');for(var i=0;i<a.length;i++){if(a[i].textContent.trim()==='Kepaskibraan'){a[i].click();return;}}})()">
-        <div class="kh-icon">🎖️</div>
-        <div class="kh-card-title">KEPASKIBRAAN</div>
-        <div class="kh-card-desc">Mars, yel-yel, lagu semangat, dan nyanyian khas kegiatan Paskibra.</div>
-        <div class="kh-link">BUKA KOLEKSI ↗</div>
+        <div>
+          <div class="kh-card-top">
+            <div class="kh-icon">🎖️</div>
+            <span class="kh-module-tag">MOD // 03</span>
+          </div>
+          <div class="kh-card-title">KEPASKIBRAAN</div>
+          <div class="kh-card-desc">Mars, yel-yel, lagu semangat, dan nyanyian khas kegiatan Paskibra.</div>
+        </div>
+        <div class="kh-cyber-btn">
+          <span>AKSES KOLEKSI</span>
+          <span class="kh-btn-arrow">↗</span>
+        </div>
       </div>
 
-      <div class="kh-card kh-permainan"
+      <div class="kh-card kh-permainan" role="button" tabindex="0"
         onclick="(function(){var a=document.querySelectorAll('.h2-accordion');for(var i=0;i<a.length;i++){if(a[i].textContent.trim()==='Permainan'){a[i].click();return;}}})()">
-        <div class="kh-icon">🎶</div>
-        <div class="kh-card-title">PERMAINAN</div>
-        <div class="kh-card-desc">Lagu permainan, nyanyian kelompok, dan aktivitas pembangun kekompakan.</div>
-        <div class="kh-link">BUKA KOLEKSI ↗</div>
+        <div>
+          <div class="kh-card-top">
+            <div class="kh-icon">🎶</div>
+            <span class="kh-module-tag">MOD // 04</span>
+          </div>
+          <div class="kh-card-title">PERMAINAN</div>
+          <div class="kh-card-desc">Lagu permainan, nyanyian kelompok, dan aktivitas pembangun kekompakan.</div>
+        </div>
+        <div class="kh-cyber-btn">
+          <span>AKSES KOLEKSI</span>
+          <span class="kh-btn-arrow">↗</span>
+        </div>
       </div>
 
-      <div class="kh-card kh-memorial"
+      <div class="kh-card kh-memorial" role="button" tabindex="0"
         onclick="(function(){var a=document.querySelectorAll('.h2-accordion');for(var i=0;i<a.length;i++){if(a[i].textContent.trim()==='Memorial'){a[i].click();return;}}})()">
-        <div class="kh-icon">🤝</div>
-        <div class="kh-card-title">MEMORIAL</div>
-        <div class="kh-card-desc">Lagu kenangan, persahabatan, kebersamaan, dan perjalanan pengabdian.</div>
-        <div class="kh-link">BUKA KOLEKSI ↗</div>
+        <div>
+          <div class="kh-card-top">
+            <div class="kh-icon">🤝</div>
+            <span class="kh-module-tag">MOD // 05</span>
+          </div>
+          <div class="kh-card-title">MEMORIAL</div>
+          <div class="kh-card-desc">Lagu kenangan, persahabatan, kebersamaan, dan perjalanan pengabdian.</div>
+        </div>
+        <div class="kh-cyber-btn">
+          <span>AKSES KOLEKSI</span>
+          <span class="kh-btn-arrow">↗</span>
+        </div>
       </div>
 
     </div>
 
+    <!-- Footer -->
     <div class="kh-footer">
       <div class="kh-footer-title">
         JIWA KORSA • DISIPLIN • NASIONALISME

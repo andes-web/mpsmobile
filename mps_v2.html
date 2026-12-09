@@ -10859,6 +10859,13 @@ content: `
   title: "KIDUNG",
   content: `
   <style>
+/* Sembunyikan judul otomatis KIDUNG di atas background */
+h1:has(~ #kidung-holo),
+h2:has(~ #kidung-holo),
+h3:has(~ #kidung-holo) {
+    display: none !important;
+}
+  
   /* Sembunyikan judul otomatis di luar kontainer KIDUNG */
 #content h1:has(+ #kidung-holo),
 #content h2:has(+ #kidung-holo) {

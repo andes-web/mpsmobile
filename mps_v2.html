@@ -11063,13 +11063,22 @@ content: `
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 32px;
+    padding: 8px;
+    overflow: hidden;
     background: radial-gradient(circle at 30% 30%, rgba(0, 245, 255, 0.35), rgba(10, 25, 55, 0.9));
     border: 1.5px solid rgba(0, 245, 255, 0.85);
     box-shadow:
       0 0 25px rgba(0, 245, 255, 0.55),
       inset 0 0 18px rgba(0, 245, 255, 0.35);
     animation: khFloatCore 3.5s ease-in-out infinite;
+  }
+
+  #kidung-holo .kh-emblem-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.65));
   }
 
   /* Proyektor Sinar Bawah Emblem */
@@ -11495,7 +11504,9 @@ content: `
         <div class="kh-ring kh-ring-1"></div>
         <div class="kh-ring kh-ring-2"></div>
         <div class="kh-ring kh-ring-3"></div>
-        <div class="kh-emblem-core">🎖️</div>
+        <div class="kh-emblem-core">
+          <img src="Logo_MPS.png" alt="Logo MPS" class="kh-emblem-logo" />
+        </div>
       </div>
       <div class="kh-holo-base"></div>
 

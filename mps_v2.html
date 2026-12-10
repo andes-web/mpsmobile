@@ -11639,24 +11639,26 @@ content: `
   title: "Renungan",
   content: 
   "<style>" +
-    "@keyframes holoFloat3D { 0%, 100% { transform: translateY(0px) rotateY(-4deg); } 50% { transform: translateY(-10px) rotateY(6deg); } }" +
-    "@keyframes holoScan3D { 0% { top: -20%; opacity: 0; } 50% { opacity: 0.55; } 100% { top: 120%; opacity: 0; } }" +
-    "@keyframes holoGlow3D { 0%, 100% { filter: drop-shadow(0 0 8px rgba(56, 217, 232, 0.65)); } 50% { filter: drop-shadow(0 0 18px rgba(56, 217, 232, 0.95)); } }" +
-    ".paskibra-holo-card { position: relative; overflow: hidden; border-radius: 16px; padding: 26px 22px; background: radial-gradient(circle at 85% 30%, rgba(56, 217, 232, 0.2), rgba(10, 22, 42, 0.94) 70%); border: 1px solid rgba(56, 217, 232, 0.4); box-shadow: inset 0 0 28px rgba(56, 217, 232, 0.14), 0 10px 28px rgba(0,0,0,0.45); color: #eef9ff; }" +
-    ".paskibra-holo-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(56, 217, 232, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 217, 232, 0.08) 1px, transparent 1px); background-size: 26px 26px; pointer-events: none; z-index: 0; }" +
-    ".paskibra-holo-scanline { position: absolute; left: 0; right: 0; height: 40px; background: linear-gradient(to bottom, transparent, rgba(56, 217, 232, 0.25), transparent); animation: holoScan3D 4.5s linear infinite; pointer-events: none; z-index: 1; }" +
-    ".paskibra-holo-avatar { position: absolute; right: 12px; bottom: 8px; width: 175px; height: auto; max-height: 92%; object-fit: contain; animation: holoFloat3D 4.2s ease-in-out infinite, holoGlow3D 3s ease-in-out infinite; pointer-events: none; z-index: 1; }" +
-    ".paskibra-holo-text { position: relative; z-index: 2; padding-right: 170px; }" +
-    "@media (max-width: 600px) { .paskibra-holo-text { padding-right: 12px; } .paskibra-holo-avatar { width: 135px; opacity: 0.32; right: 6px; } }" +
+    "@keyframes holoBgBreath { 0%, 100% { transform: scale(1); filter: brightness(0.95); } 50% { transform: scale(1.04); filter: brightness(1.08); } }" +
+    "@keyframes holoScanLine { 0% { top: -25%; opacity: 0; } 50% { opacity: 0.45; } 100% { top: 125%; opacity: 0; } }" +
+    "@keyframes holoBorderPulse { 0%, 100% { box-shadow: inset 0 0 28px rgba(56, 217, 232, 0.2), 0 8px 28px rgba(0, 0, 0, 0.55); border-color: rgba(56, 217, 232, 0.45); } 50% { box-shadow: inset 0 0 42px rgba(56, 217, 232, 0.38), 0 8px 34px rgba(56, 217, 232, 0.25); border-color: rgba(56, 217, 232, 0.85); } }" +
+    ".paskibra-scene-card { position: relative; overflow: hidden; border-radius: 16px; padding: 28px 24px; border: 1px solid rgba(56, 217, 232, 0.45); animation: holoBorderPulse 4s ease-in-out infinite; color: #f0faff; }" +
+    ".paskibra-scene-bg { position: absolute; inset: 0; background-size: cover; background-position: right center; animation: holoBgBreath 10s ease-in-out infinite; pointer-events: none; z-index: 0; }" +
+    ".paskibra-scene-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 18, 36, 0.92) 0%, rgba(8, 18, 36, 0.78) 52%, rgba(8, 18, 36, 0.35) 100%); pointer-events: none; z-index: 1; }" +
+    ".paskibra-scene-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(56, 217, 232, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 217, 232, 0.07) 1px, transparent 1px); background-size: 28px 28px; pointer-events: none; z-index: 2; }" +
+    ".paskibra-scene-scan { position: absolute; left: 0; right: 0; height: 45px; background: linear-gradient(to bottom, transparent, rgba(56, 217, 232, 0.28), transparent); animation: holoScanLine 5s linear infinite; pointer-events: none; z-index: 2; }" +
+    ".paskibra-scene-content { position: relative; z-index: 3; max-width: 68%; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85); }" +
+    "@media (max-width: 680px) { .paskibra-scene-content { max-width: 100%; } .paskibra-scene-overlay { background: linear-gradient(180deg, rgba(8, 18, 36, 0.86) 0%, rgba(8, 18, 36, 0.78) 70%, rgba(8, 18, 36, 0.65) 100%); } .paskibra-scene-bg { background-position: center bottom; } }" +
   "</style>" +
 
-  // === BAGIAN 1: GEMBLENGAN ===
-  "<div class='paskibra-holo-card'>" +
-    "<div class='paskibra-holo-grid'></div>" +
-    "<div class='paskibra-holo-scanline'></div>" +
-    "<img src='images/paskibra-gemblengan.png' alt='Karakter Paskibra Gemblengan' class='paskibra-holo-avatar' />" +
-    "<div class='paskibra-holo-text'>" +
-      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 10px rgba(56,217,232,0.65);'>Gemblengan</h2>" +
+  // === BAGIAN 1: GEMBLENGAN (Background Pasukan Digembleng Instruktur) ===
+  "<div class='paskibra-scene-card'>" +
+    "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-gemblengan.jpg');\"></div>" +
+    "<div class='paskibra-scene-overlay'></div>" +
+    "<div class='paskibra-scene-grid'></div>" +
+    "<div class='paskibra-scene-scan'></div>" +
+    "<div class='paskibra-scene-content'>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.8);'>Gemblengan</h2>" +
       "<p>Daku Kini Tiada Berarti Hidup Didalam Gemblengan</p>" +
       "<p>Siang Malam Dirundung Malang Bagai didalam Asuhan</p>" +
       "<p>Datang Terang Penyuluh Hati Kuatkan Iman Selalu</p>" +
@@ -11675,13 +11677,14 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 
-  // === BAGIAN 2: SAYONARA 1 ===
-  "<div class='paskibra-holo-card'>" +
-    "<div class='paskibra-holo-grid'></div>" +
-    "<div class='paskibra-holo-scanline'></div>" +
-    "<img src='images/paskibra-sayonara.png' alt='Karakter Paskibra Sayonara' class='paskibra-holo-avatar' />" +
-    "<div class='paskibra-holo-text'>" +
-      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 10px rgba(56,217,232,0.65);'>Sayonara 1</h2>" +
+  // === BAGIAN 2: SAYONARA 1 (Background Perpisahan & Hormat kepada Guru/Instruktur) ===
+  "<div class='paskibra-scene-card'>" +
+    "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-sayonara.jpg');\"></div>" +
+    "<div class='paskibra-scene-overlay'></div>" +
+    "<div class='paskibra-scene-grid'></div>" +
+    "<div class='paskibra-scene-scan'></div>" +
+    "<div class='paskibra-scene-content'>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.8);'>Sayonara 1</h2>" +
       "<p>Kini, Kini, Tiba, Tiba saat Berpisah</p>" +
       "<p>Saat pisah, jangan bersedih hati</p>" +
       "<p>Kini, Kini tiada, akan tiada lagi</p>" +

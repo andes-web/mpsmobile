@@ -11701,40 +11701,73 @@ content: `
       
 {
   title: "Nasionalis",
-  content: "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important;'>Indonesia Jaya</h2>" +
-  "<p>Hari-hari terus berlalu, tiada pernah berhenti</p>" +
-  "<p>Sribu Rintang jalan berliku, Bukanlah suatu penghalang</p>" +
-  "<p>Hadapilah segala tantangan, mohon petunjuk yang kuasa</p>" +
-  "<p>Ciptakanlah kerukunan bangsa, kobarkanlah dalam dada</p>" +
-  "<p>semangat jiwa pancasila</p>" +
-  "<p>Hidup tanpa mungkin, tanpa perjuangan, tanpa pengorbanan, Mulia adanya</p>" +
-  "<p>Berpegangan tangan, satu dalam jiwa</p>" +
-  "<p>Demi masa depan, INDONESIA JAYA</p>" +
+  content: 
+  "<style>" +
+    "@keyframes holoBgBreath { 0%, 100% { transform: scale(1); filter: brightness(0.95); } 50% { transform: scale(1.04); filter: brightness(1.08); } }" +
+    "@keyframes holoScanLine { 0% { top: -25%; opacity: 0; } 50% { opacity: 0.45; } 100% { top: 125%; opacity: 0; } }" +
+    "@keyframes holoBorderPulse { 0%, 100% { box-shadow: inset 0 0 28px rgba(56, 217, 232, 0.2), 0 8px 28px rgba(0, 0, 0, 0.55); border-color: rgba(56, 217, 232, 0.45); } 50% { box-shadow: inset 0 0 42px rgba(56, 217, 232, 0.38), 0 8px 34px rgba(56, 217, 232, 0.25); border-color: rgba(56, 217, 232, 0.85); } }" +
+    ".paskibra-scene-card { position: relative; overflow: hidden; border-radius: 16px; padding: 28px 24px; border: 1px solid rgba(56, 217, 232, 0.45); animation: holoBorderPulse 4s ease-in-out infinite; color: #f0faff; }" +
+    ".paskibra-scene-bg { position: absolute; inset: 0; background-size: cover; background-position: right center; animation: holoBgBreath 10s ease-in-out infinite; pointer-events: none; z-index: 0; }" +
+    ".paskibra-scene-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 18, 36, 0.92) 0%, rgba(8, 18, 36, 0.78) 52%, rgba(8, 18, 36, 0.35) 100%); pointer-events: none; z-index: 1; }" +
+    ".paskibra-scene-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(56, 217, 232, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 217, 232, 0.07) 1px, transparent 1px); background-size: 28px 28px; pointer-events: none; z-index: 2; }" +
+    ".paskibra-scene-scan { position: absolute; left: 0; right: 0; height: 45px; background: linear-gradient(to bottom, transparent, rgba(56, 217, 232, 0.28), transparent); animation: holoScanLine 5s linear infinite; pointer-events: none; z-index: 2; }" +
+    ".paskibra-scene-content { position: relative; z-index: 3; max-width: 68%; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85); }" +
+    "@media (max-width: 680px) { .paskibra-scene-content { max-width: 100%; } .paskibra-scene-overlay { background: linear-gradient(180deg, rgba(8, 18, 36, 0.86) 0%, rgba(8, 18, 36, 0.78) 70%, rgba(8, 18, 36, 0.65) 100%); } .paskibra-scene-bg { background-position: center bottom; } }" +
+  "</style>" +
 
-	  "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
-  "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
-  "<span style='font-size:18px; text-shadow:0 0 10px #38d9e8;'>✦</span>" +
-  "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
+  // === BAGIAN 1: INDONESIA JAYA ===
+  "<div class='paskibra-scene-card'>" +
+    "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-indonesia-jaya.jpg');\"></div>" +
+    "<div class='paskibra-scene-overlay'></div>" +
+    "<div class='paskibra-scene-grid'></div>" +
+    "<div class='paskibra-scene-scan'></div>" +
+    "<div class='paskibra-scene-content'>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.8);'>Indonesia Jaya</h2>" +
+      "<p>Hari-hari terus berlalu, tiada pernah berhenti</p>" +
+      "<p>Sribu Rintang jalan berliku, Bukanlah suatu penghalang</p>" +
+      "<p>Hadapilah segala tantangan, mohon petunjuk yang kuasa</p>" +
+      "<p>Ciptakanlah kerukunan bangsa, kobarkanlah dalam dada</p>" +
+      "<p>semangat jiwa pancasila</p>" +
+      "<p>Hidup tanpa mungkin, tanpa perjuangan, tanpa pengorbanan, Mulia adanya</p>" +
+      "<p>Berpegangan tangan, satu dalam jiwa</p>" +
+      "<p style='margin-bottom:0;'>Demi masa depan, INDONESIA JAYA</p>" +
+    "</div>" +
   "</div>" +
-	  
-  "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:35px !important;'>Tak Bersenjata pun Mampu</h2>" +
-  "<p>tak bersenjatapun mampu, mengalahkan mengusir penjajah</p>" +
-  "<p>di Surabaya sembilan belas, bulan sembilan, satu sembilan empat lima tahunnya</p>" +
-  "<p>merah putih biru, penyebab timbulnya insiden bendera, bendera bendera</p>" +
-  "<p>melambangkan semangat, semangat</p>" +
-  "<p>membakar semangat, semangat</p>" +
-  "<p>bersenjatakan keberanian</p>" +
-  "<p>rakyat menyerbu, membantai merampas</p>" +
-  "<p>belanda tak berdaya</p>" +
-  "<p>merah putih tetap jaya</p>" +	  
-  "<p>merah putih biru 2x</p>" +
-  "<p>penyebab timbulnya insiden bendera</p>" +
-  "<p>bendera bendera, melambangkan semangat</p>" +
-  "<p>semangat semangat</p>" +
-  "<p>bersenjatakan keberanian</p>" +
-  "<p>rakyat menyerbu, membantai merampas 2x</p>" +
-  "<p>belanda tak berdaya</p>" +
-  "<p>merah putih tetap jaya</p>"
+
+  // === BATAS PEMISAH HOLOGRAM 3D ===
+  "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
+    "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
+    "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +
+    "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
+  "</div>" +
+
+  // === BAGIAN 2: TAK BERSENJATA PUN MAMPU ===
+  "<div class='paskibra-scene-card'>" +
+    "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-tak-bersenjata.jpg');\"></div>" +
+    "<div class='paskibra-scene-overlay'></div>" +
+    "<div class='paskibra-scene-grid'></div>" +
+    "<div class='paskibra-scene-scan'></div>" +
+    "<div class='paskibra-scene-content'>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.8);'>Tak Bersenjata pun Mampu</h2>" +
+      "<p>tak bersenjatapun mampu, mengalahkan mengusir penjajah</p>" +
+      "<p>di Surabaya sembilan belas, bulan sembilan, satu sembilan empat lima tahunnya</p>" +
+      "<p>merah putih biru, penyebab timbulnya insiden bendera, bendera bendera</p>" +
+      "<p>melambangkan semangat, semangat</p>" +
+      "<p>membakar semangat, semangat</p>" +
+      "<p>bersenjatakan keberanian</p>" +
+      "<p>rakyat menyerbu, membantai merampas</p>" +
+      "<p>belanda tak berdaya</p>" +
+      "<p>merah putih tetap jaya</p>" +
+      "<p>merah putih biru 2x</p>" +
+      "<p>penyebab timbulnya insiden bendera</p>" +
+      "<p>bendera bendera, melambangkan semangat</p>" +
+      "<p>semangat semangat</p>" +
+      "<p>bersenjatakan keberanian</p>" +
+      "<p>rakyat menyerbu, membantai merampas 2x</p>" +
+      "<p>belanda tak berdaya</p>" +
+      "<p style='margin-bottom:0;'>merah putih tetap jaya</p>" +
+    "</div>" +
+  "</div>"
 },
       {
         title: "Kepaskibraan",

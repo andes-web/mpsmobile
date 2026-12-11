@@ -11885,21 +11885,56 @@ content: `
     "@media (max-width: 680px) { .paskibra-scene-content { max-width: 100%; } .paskibra-scene-overlay { background: linear-gradient(180deg, rgba(8, 22, 42, 0.72) 0%, rgba(8, 22, 42, 0.58) 70%, rgba(8, 22, 42, 0.42) 100%); } .paskibra-scene-bg { background-position: center bottom; } }" +
   "</style>" +
 
-	  // === BAGIAN 1: MARS PASKIBRA ===
+	  // === STYLE KHUSUS TOMBOL & AUDIO VISUALIZER HOLOGRAM ===
+"<style>" +
+  "@keyframes marsVizWave { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }" +
+  ".mars-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".mars-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(90deg, rgba(56, 217, 232, 0.25), rgba(14, 30, 60, 0.85)); border: 1.5px solid #38d9e8; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; box-shadow: 0 0 16px rgba(56, 217, 232, 0.35); transition: all 0.3s ease; }" +
+  ".mars-play-btn:hover { background: rgba(56, 217, 232, 0.4); box-shadow: 0 0 24px rgba(56, 217, 232, 0.7); transform: scale(1.03); }" +
+  ".mars-visualizer-wrap { display: none; align-items: center; gap: 4px; height: 34px; padding: 6px 18px; border-radius: 999px; background: rgba(8, 22, 42, 0.78); border: 1.5px solid #38d9e8; box-shadow: 0 0 20px rgba(56, 217, 232, 0.55), inset 0 0 10px rgba(56, 217, 232, 0.25); cursor: pointer; }" +
+  ".mars-visualizer-wrap span { width: 3.5px; height: 100%; border-radius: 3px; background: linear-gradient(to top, #38d9e8, #ffd166); box-shadow: 0 0 8px #38d9e8; animation: marsVizWave 0.75s ease-in-out infinite; }" +
+  ".mars-visualizer-wrap span:nth-child(1) { animation-delay: 0.05s; }" +
+  ".mars-visualizer-wrap span:nth-child(2) { animation-delay: 0.25s; }" +
+  ".mars-visualizer-wrap span:nth-child(3) { animation-delay: 0.45s; }" +
+  ".mars-visualizer-wrap span:nth-child(4) { animation-delay: 0.15s; }" +
+  ".mars-visualizer-wrap span:nth-child(5) { animation-delay: 0.55s; }" +
+  ".mars-visualizer-wrap span:nth-child(6) { animation-delay: 0.30s; }" +
+  ".mars-visualizer-wrap span:nth-child(7) { animation-delay: 0.10s; }" +
+  ".mars-visualizer-wrap span:nth-child(8) { animation-delay: 0.40s; }" +
+  ".mars-visualizer-wrap span:nth-child(9) { animation-delay: 0.20s; }" +
+  ".mars-visualizer-wrap span:nth-child(10) { animation-delay: 0.50s; }" +
+  ".mars-visualizer-wrap span:nth-child(11) { animation-delay: 0.12s; }" +
+  ".mars-visualizer-wrap span:nth-child(12) { animation-delay: 0.35s; }" +
+"</style>" +
+
+// === BAGIAN 1: MARS PASKIBRA ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-mars-paskibra.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Mars Paskibra</h2>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Mars Paskibra</h2>" +
+      
+      // === TOMBOL PLAY & AUDIO VISUALIZER ===
+      "<div class='mars-audio-box'>" +
+        "<audio id='audio-mars-paskibra' src='sounds/Mars Paskibra.mp3' preload='none' onended=\"this.parentElement.querySelector('.mars-visualizer-wrap').style.display='none'; this.parentElement.querySelector('.mars-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='mars-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.mars-visualizer-wrap').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR MARS</span>" +
+        "</button>" +
+        "<div class='mars-visualizer-wrap' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.mars-play-btn').style.display='inline-flex';\">" +
+          "<span></span><span></span><span></span><span></span><span></span><span></span>" +
+          "<span></span><span></span><span></span><span></span><span></span><span></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Pasukan Pengibar Bendera, Putra-putri teladan</p>" +
       "<p>Dari sluruh wilayah, Republik Indonesia</p>" +
       "<p>Menurut perintah selalu, Pembina dan pelatih</p>" +
       "<p>Demi jayanya nusa bangsa, Kita slalu Bersiap</p>" +
       "<p>Saat sentosa tak boleh terganggu</p>" +
       "<p>Siang dan malam tak mengenal waktu</p>" +
-	  "<p>Panas dan hujan tak akan jadi rintangan</p>" +
-	  "<p>Se-iya se-kata, sanggup berkorban jiwa</p>" +
+      "<p>Panas dan hujan tak akan jadi rintangan</p>" +
+      "<p>Se-iya se-kata, sanggup berkorban jiwa</p>" +
       "<p style='margin-bottom:0;'>Itulah semboyan kita</p>" +
     "</div>" +
   "</div>" +

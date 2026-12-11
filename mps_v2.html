@@ -12167,7 +12167,27 @@ content: `
     "</div>" +
   "</div>" +
 
-  // === BATAS PEMISAH HOLOGRAM 3D ===
+  // === STYLE KHUSUS TOMBOL & MEMORY RIPPLE VISUALIZER (FORGET TO ME) ===
+"<style>" +
+  "@keyframes ftmBarPulse { 0%, 100% { transform: scaleY(0.22); filter: brightness(0.85); } 50% { transform: scaleY(1); filter: brightness(1.25); } }" +
+  "@keyframes ftmRippleAura { 0%, 100% { box-shadow: 0 0 16px rgba(56, 217, 232, 0.45), inset 0 0 12px rgba(192, 132, 252, 0.25); } 50% { box-shadow: 0 0 26px rgba(192, 132, 252, 0.75), inset 0 0 16px rgba(255, 209, 102, 0.35); } }" +
+  ".ftm-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".ftm-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(56, 217, 232, 0.32), rgba(192, 132, 252, 0.22), rgba(14, 30, 60, 0.90)); border: 1.5px solid #38d9e8; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; box-shadow: 0 0 16px rgba(56, 217, 232, 0.4); transition: all 0.3s ease; }" +
+  ".ftm-play-btn:hover { background: linear-gradient(95deg, rgba(56, 217, 232, 0.48), rgba(192, 132, 252, 0.35), rgba(20, 40, 78, 0.95)); box-shadow: 0 0 24px rgba(56, 217, 232, 0.75); transform: scale(1.03); }" +
+  ".ftm-memory-viz { display: none; align-items: center; justify-content: center; gap: 4px; height: 36px; padding: 6px 22px; border-radius: 999px; background: linear-gradient(90deg, rgba(12, 22, 46, 0.92), rgba(26, 12, 42, 0.92)); border: 1.5px solid #c084fc; animation: ftmRippleAura 1.5s ease-in-out infinite; cursor: pointer; }" +
+  ".ftm-memory-viz span { width: 3.5px; height: 100%; border-radius: 2px; background: linear-gradient(to top, #38d9e8 0%, #c084fc 60%, #ffd166 100%); box-shadow: 0 0 8px rgba(192, 132, 252, 0.8); animation: ftmBarPulse 0.85s ease-in-out infinite; }" +
+  ".ftm-memory-viz span:nth-child(1) { height: 35%; animation-delay: 0.15s; }" +
+  ".ftm-memory-viz span:nth-child(2) { height: 55%; animation-delay: 0.35s; }" +
+  ".ftm-memory-viz span:nth-child(3) { height: 75%; animation-delay: 0.05s; }" +
+  ".ftm-memory-viz span:nth-child(4) { height: 95%; animation-delay: 0.25s; }" +
+  ".ftm-memory-viz span:nth-child(5) { height: 100%; animation-delay: 0.00s; width: 4px; }" +
+  ".ftm-memory-viz span:nth-child(6) { height: 95%; animation-delay: 0.10s; }" +
+  ".ftm-memory-viz span:nth-child(7) { height: 75%; animation-delay: 0.30s; }" +
+  ".ftm-memory-viz span:nth-child(8) { height: 55%; animation-delay: 0.20s; }" +
+  ".ftm-memory-viz span:nth-child(9) { height: 35%; animation-delay: 0.40s; }" +
+"</style>" +
+
+// === BATAS PEMISAH HOLOGRAM 3D ===
   "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
     "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +
@@ -12180,7 +12200,19 @@ content: `
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Forget to Me</h2>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Forget to Me</h2>" +
+
+      // === TOMBOL PLAY & MEMORY RIPPLE VISUALIZER ===
+      "<div class='ftm-audio-box'>" +
+        "<audio id='audio-forget-to-me' src='sounds/Forget to Me.mp3' preload='none' onended=\"this.parentElement.querySelector('.ftm-memory-viz').style.display='none'; this.parentElement.querySelector('.ftm-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='ftm-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.ftm-memory-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR FORGET TO ME</span>" +
+        "</button>" +
+        "<div class='ftm-memory-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.ftm-play-btn').style.display='inline-flex';\">" +
+          "<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Saya tunggu engkau 2x</p>" +
       "<p>Rupaaaaaanya engkau forget to me</p>" +
       "<p>Saya tunggu engkau 2x</p>" +
@@ -12202,6 +12234,7 @@ content: `
       "<p>Dengar keluhanku apakah kau tak tahu</p>" +
       "<p style='margin-bottom:0;'>Kucinta padamu... kusayang padamu... kubilang I Love You</p>" +
     "</div>" +
+  "</div>" +
   "</div>" +
 
   // === BATAS PEMISAH HOLOGRAM 3D ===

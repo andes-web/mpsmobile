@@ -11816,14 +11816,47 @@ content: `
     "@media (max-width: 680px) { .paskibra-scene-content { max-width: 100%; } .paskibra-scene-overlay { background: linear-gradient(180deg, rgba(8, 18, 36, 0.86) 0%, rgba(8, 18, 36, 0.78) 70%, rgba(8, 18, 36, 0.65) 100%); } .paskibra-scene-bg { background-position: center bottom; } }" +
   "</style>" +
 
-  // === BAGIAN 1: INDONESIA JAYA ===
+  // === STYLE KHUSUS TOMBOL & MERAH-PUTIH SPECTRUM VISUALIZER (INDONESIA JAYA) ===
+"<style>" +
+  "@keyframes idjFlarePulse { 0%, 100% { transform: scaleY(0.22); filter: brightness(0.9); } 50% { transform: scaleY(1); filter: brightness(1.3); } }" +
+  "@keyframes idjBorderGlow { 0%, 100% { border-color: #ff4d5a; box-shadow: 0 0 18px rgba(255, 77, 90, 0.55), inset 0 0 10px rgba(255, 255, 255, 0.2); } 50% { border-color: #ffd166; box-shadow: 0 0 26px rgba(255, 209, 102, 0.75), inset 0 0 14px rgba(255, 77, 90, 0.35); } }" +
+  ".idj-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".idj-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(220, 38, 38, 0.38), rgba(14, 30, 60, 0.90)); border: 1.5px solid #ff5d73; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; box-shadow: 0 0 16px rgba(255, 93, 115, 0.4); transition: all 0.3s ease; }" +
+  ".idj-play-btn:hover { background: linear-gradient(95deg, rgba(220, 38, 38, 0.55), rgba(20, 40, 78, 0.95)); box-shadow: 0 0 24px rgba(255, 93, 115, 0.8); transform: scale(1.03); }" +
+  ".idj-garuda-viz { display: none; align-items: center; justify-content: center; gap: 4px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(40, 12, 22, 0.9), rgba(10, 22, 44, 0.9)); border: 1.5px solid #ff4d5a; animation: idjBorderGlow 1.5s ease-in-out infinite; cursor: pointer; }" +
+  ".idj-garuda-viz span { width: 4px; height: 100%; border-radius: 2px; background: linear-gradient(to bottom, #ff3b4e 0%, #ff3b4e 48%, #ffffff 52%, #ffd166 100%); box-shadow: 0 0 8px rgba(255, 77, 90, 0.85); animation: idjFlarePulse 0.85s ease-in-out infinite; }" +
+  ".idj-garuda-viz span:nth-child(1) { height: 35%; animation-delay: 0.45s; }" +
+  ".idj-garuda-viz span:nth-child(2) { height: 55%; animation-delay: 0.30s; }" +
+  ".idj-garuda-viz span:nth-child(3) { height: 75%; animation-delay: 0.15s; }" +
+  ".idj-garuda-viz span:nth-child(4) { height: 95%; animation-delay: 0.05s; }" +
+  ".idj-garuda-viz span:nth-child(5) { height: 100%; animation-delay: 0.0s; width: 5px; }" +
+  ".idj-garuda-viz span:nth-child(6) { height: 95%; animation-delay: 0.05s; }" +
+  ".idj-garuda-viz span:nth-child(7) { height: 75%; animation-delay: 0.15s; }" +
+  ".idj-garuda-viz span:nth-child(8) { height: 55%; animation-delay: 0.30s; }" +
+  ".idj-garuda-viz span:nth-child(9) { height: 35%; animation-delay: 0.45s; }" +
+"</style>" +
+
+// === BAGIAN 1: INDONESIA JAYA ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-indonesia-jaya.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-grid'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.8);'>Indonesia Jaya</h2>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.8);'>Indonesia Jaya</h2>" +
+
+      // === TOMBOL PLAY & MERAH-PUTIH SPECTRUM VISUALIZER ===
+      "<div class='idj-audio-box'>" +
+        "<audio id='audio-indonesia-jaya' src='sounds/Indonesia Jaya.mp3' preload='none' onended=\"this.parentElement.querySelector('.idj-garuda-viz').style.display='none'; this.parentElement.querySelector('.idj-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='idj-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.idj-garuda-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR INDONESIA JAYA</span>" +
+        "</button>" +
+        "<div class='idj-garuda-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.idj-play-btn').style.display='inline-flex';\">" +
+          "<span></span><span></span><span></span><span></span><span></span>" +
+          "<span></span><span></span><span></span><span></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Hari-hari terus berlalu, tiada pernah berhenti</p>" +
       "<p>Sribu Rintang jalan berliku, Bukanlah suatu penghalang</p>" +
       "<p>Hadapilah segala tantangan, mohon petunjuk yang kuasa</p>" +

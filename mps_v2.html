@@ -12254,13 +12254,46 @@ content: `
     "@media (max-width: 680px) { .paskibra-scene-content { max-width: 100%; } .paskibra-scene-overlay { background: linear-gradient(180deg, rgba(8, 22, 42, 0.72) 0%, rgba(8, 22, 42, 0.58) 70%, rgba(8, 22, 42, 0.42) 100%); } .paskibra-scene-bg { background-position: center bottom; } }" +
   "</style>" +
 
-  // === BAGIAN: SAHABAT ===
+  // === STYLE KHUSUS TOMBOL & HARMONIC WAVE VISUALIZER (SAHABAT) ===
+"<style>" +
+  "@keyframes shbWaveSwing { 0%, 100% { transform: scaleY(0.28); opacity: 0.65; } 50% { transform: scaleY(1); opacity: 1; } }" +
+  "@keyframes shbGlowAura { 0%, 100% { box-shadow: 0 0 18px rgba(192, 132, 252, 0.45), inset 0 0 10px rgba(56, 217, 232, 0.25); } 50% { box-shadow: 0 0 28px rgba(255, 209, 102, 0.7), inset 0 0 14px rgba(192, 132, 252, 0.4); } }" +
+  ".shb-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".shb-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(90deg, rgba(192, 132, 252, 0.28), rgba(14, 30, 60, 0.88)); border: 1.5px solid #c084fc; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; box-shadow: 0 0 16px rgba(192, 132, 252, 0.35); transition: all 0.3s ease; }" +
+  ".shb-play-btn:hover { background: rgba(192, 132, 252, 0.42); box-shadow: 0 0 24px rgba(192, 132, 252, 0.75); transform: scale(1.03); }" +
+  ".shb-wave-viz { display: none; align-items: center; justify-content: center; gap: 5px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(24, 18, 48, 0.88), rgba(10, 24, 46, 0.88)); border: 1.5px solid #c084fc; animation: shbGlowAura 1.8s ease-in-out infinite; cursor: pointer; }" +
+  ".shb-wave-viz span { width: 4px; height: 100%; border-radius: 99px; background: linear-gradient(to top, #38d9e8, #c084fc 55%, #ffd166); box-shadow: 0 0 8px rgba(192, 132, 252, 0.8); animation: shbWaveSwing 1.15s ease-in-out infinite; }" +
+  ".shb-wave-viz span:nth-child(1) { height: 45%; animation-delay: 0.0s; }" +
+  ".shb-wave-viz span:nth-child(2) { height: 70%; animation-delay: 0.15s; }" +
+  ".shb-wave-viz span:nth-child(3) { height: 95%; animation-delay: 0.30s; }" +
+  ".shb-wave-viz span:nth-child(4) { height: 60%; animation-delay: 0.45s; }" +
+  ".shb-wave-viz span:nth-child(5) { height: 100%; animation-delay: 0.60s; }" +
+  ".shb-wave-viz span:nth-child(6) { height: 60%; animation-delay: 0.45s; }" +
+  ".shb-wave-viz span:nth-child(7) { height: 95%; animation-delay: 0.30s; }" +
+  ".shb-wave-viz span:nth-child(8) { height: 70%; animation-delay: 0.15s; }" +
+  ".shb-wave-viz span:nth-child(9) { height: 45%; animation-delay: 0.0s; }" +
+"</style>" +
+
+// === BAGIAN: SAHABAT ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-sahabat.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Sahabat</h2>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Sahabat</h2>" +
+
+      // === TOMBOL PLAY & HARMONIC WAVE VISUALIZER ===
+      "<div class='shb-audio-box'>" +
+        "<audio id='audio-sahabat' src='sounds/Sahabat slowrock.mp3' preload='none' onended=\"this.parentElement.querySelector('.shb-wave-viz').style.display='none'; this.parentElement.querySelector('.shb-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='shb-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.shb-wave-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR SAHABAT</span>" +
+        "</button>" +
+        "<div class='shb-wave-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.shb-play-btn').style.display='inline-flex';\">" +
+          "<span></span><span></span><span></span><span></span><span></span>" +
+          "<span></span><span></span><span></span><span></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Kita telah lalui, hari ini dengan semua rasa</p>" +
       "<p>Yang tak kan mungkin dapat, kau lupa dan slalu terkenang</p>" +
       "<p>Gengggam erat tanganku, saat kau mulai lelah</p>" +

@@ -11843,7 +11843,7 @@ content: `
     "<div class='paskibra-scene-grid'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.8);'>Indonesia Jaya</h2>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.8);'>Indonesia Jaya (Harvey Malaiholo)</h2>" +
 
       // === TOMBOL PLAY & MERAH-PUTIH SPECTRUM VISUALIZER ===
       "<div class='idj-audio-box'>" +
@@ -11875,27 +11875,57 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 
-  // === BAGIAN 2: TAK BERSENJATA PUN MAMPU ===
+  // === STYLE KHUSUS TOMBOL & TACTICAL CHEVRON SHOCKWAVE VISUALIZER (TAK BERSENJATA PUN MAMPU) ===
+"<style>" +
+  "@keyframes tbmChevronSurge { 0%, 100% { opacity: 0.25; transform: translateX(-2px) scale(0.85); color: #f59e0b; } 50% { opacity: 1; transform: translateX(3px) scale(1.25); color: #ffffff; text-shadow: 0 0 12px #ffd166, 0 0 22px #f59e0b; } }" +
+  "@keyframes tbmReactorPulse { 0%, 100% { box-shadow: 0 0 16px rgba(245, 158, 11, 0.5), inset 0 0 10px rgba(56, 217, 232, 0.2); } 50% { box-shadow: 0 0 26px rgba(245, 158, 11, 0.85), inset 0 0 16px rgba(255, 209, 102, 0.4); } }" +
+  ".tbm-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".tbm-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(245, 158, 11, 0.35), rgba(14, 30, 60, 0.90)); border: 1.5px solid #f59e0b; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; box-shadow: 0 0 16px rgba(245, 158, 11, 0.4); transition: all 0.3s ease; }" +
+  ".tbm-play-btn:hover { background: linear-gradient(95deg, rgba(245, 158, 11, 0.52), rgba(20, 40, 78, 0.95)); box-shadow: 0 0 24px rgba(255, 209, 102, 0.8); transform: scale(1.03); }" +
+  ".tbm-chevron-viz { display: none; align-items: center; justify-content: center; gap: 4px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(38, 22, 10, 0.9), rgba(10, 22, 44, 0.9)); border: 1.5px solid #f59e0b; animation: tbmReactorPulse 1.3s ease-in-out infinite; cursor: pointer; }" +
+  ".tbm-chevron-viz span { font-size: 15px; font-weight: 950; line-height: 1; animation: tbmChevronSurge 0.85s ease-in-out infinite; }" +
+  ".tbm-chevron-viz span:nth-child(1) { animation-delay: 0.00s; }" +
+  ".tbm-chevron-viz span:nth-child(2) { animation-delay: 0.12s; }" +
+  ".tbm-chevron-viz span:nth-child(3) { animation-delay: 0.24s; }" +
+  ".tbm-chevron-viz span:nth-child(4) { animation-delay: 0.36s; }" +
+  ".tbm-chevron-viz span:nth-child(5) { animation-delay: 0.48s; }" +
+  ".tbm-chevron-viz span:nth-child(6) { animation-delay: 0.60s; }" +
+  ".tbm-chevron-viz span:nth-child(7) { animation-delay: 0.72s; }" +
+"</style>" +
+
+// === BAGIAN 2: TAK BERSENJATA PUN MAMPU ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-tak-bersenjata.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-grid'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.8);'>Tak Bersenjata pun Mampu</h2>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.8);'>Tak Bersenjata pun Mampu</h2>" +
+
+      // === TOMBOL PLAY & TACTICAL CHEVRON SHOCKWAVE VISUALIZER ===
+      "<div class='tbm-audio-box'>" +
+        "<audio id='audio-tak-bersenjata' src='sounds/Tak_Bersenjata.mp3' preload='none' onended=\"this.parentElement.querySelector('.tbm-chevron-viz').style.display='none'; this.parentElement.querySelector('.tbm-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='tbm-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.tbm-chevron-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR TAK BERSENJATA</span>" +
+        "</button>" +
+        "<div class='tbm-chevron-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.tbm-play-btn').style.display='inline-flex';\">" +
+          "<span>❯</span><span>❯</span><span>❯</span><span>❯</span><span>❯</span><span>❯</span><span>❯</span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>tak bersenjatapun mampu, mengalahkan mengusir penjajah</p>" +
       "<p>di Surabaya sembilan belas, bulan sembilan, satu sembilan empat lima tahunnya</p>" +
       "<p>merah putih biru, penyebab timbulnya insiden bendera, bendera bendera</p>" +
-      "<p>melambangkan semangat, semangat</p>" +
-      "<p>membakar semangat, semangat</p>" +
+      "<p>melambangkan semangat, semangat!</p>" +
+      "<p>membakar semangat</p>" +
       "<p>bersenjatakan keberanian</p>" +
-      "<p>rakyat menyerbu, membantai merampas</p>" +
+      "<p>rakyat menyerbu, membantai merampas2x</p>" +
       "<p>belanda tak berdaya</p>" +
       "<p>merah putih tetap jaya</p>" +
       "<p>merah putih biru 2x</p>" +
       "<p>penyebab timbulnya insiden bendera</p>" +
-      "<p>bendera bendera, melambangkan semangat</p>" +
-      "<p>semangat semangat</p>" +
+      "<p>bendera bendera, melambangkan semangat, semangat!</p>" +
+      "<p>membakar semangat</p>" +
       "<p>bersenjatakan keberanian</p>" +
       "<p>rakyat menyerbu, membantai merampas 2x</p>" +
       "<p>belanda tak berdaya</p>" +

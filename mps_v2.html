@@ -11946,13 +11946,43 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 	  
-  // === BAGIAN 2: MARS MPS ===
+  // === STYLE KHUSUS TOMBOL & RADAR SONAR VISUALIZER (MARS MPS) ===
+"<style>" +
+  "@keyframes mpsSonarRing { 0% { transform: scale(0.55); opacity: 0.95; } 100% { transform: scale(1.75); opacity: 0; } }" +
+  "@keyframes mpsOrbitSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }" +
+  "@keyframes mpsCoreBeat { 0%, 100% { transform: scale(0.85); box-shadow: 0 0 10px #ffd166, 0 0 20px #38d9e8; } 50% { transform: scale(1.2); box-shadow: 0 0 18px #ffd166, 0 0 32px #38d9e8; } }" +
+  ".mps-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".mps-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(14, 30, 60, 0.88)); border: 1.5px solid #ffd166; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; box-shadow: 0 0 16px rgba(245, 158, 11, 0.35); transition: all 0.3s ease; }" +
+  ".mps-play-btn:hover { background: rgba(245, 158, 11, 0.42); box-shadow: 0 0 24px rgba(255, 209, 102, 0.75); transform: scale(1.03); }" +
+  ".mps-radar-viz { position: relative; display: none; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle, rgba(56, 217, 232, 0.22), rgba(8, 20, 40, 0.88)); border: 1.5px solid rgba(56, 217, 232, 0.75); box-shadow: 0 0 22px rgba(56, 217, 232, 0.5), inset 0 0 12px rgba(255, 209, 102, 0.25); cursor: pointer; }" +
+  ".mps-radar-orbit { position: absolute; inset: 4px; border-radius: 50%; border: 2px dashed #ffd166; animation: mpsOrbitSpin 3.5s linear infinite; }" +
+  ".mps-radar-pulse { position: absolute; inset: 6px; border-radius: 50%; border: 2px solid #38d9e8; animation: mpsSonarRing 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }" +
+  ".mps-radar-pulse.delay { animation-delay: 0.7s; border-color: #ffd166; }" +
+  ".mps-radar-core { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #ffffff, #ffd166 55%, #38d9e8); animation: mpsCoreBeat 0.7s ease-in-out infinite; }" +
+"</style>" +
+
+// === BAGIAN 2: MARS MPS ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-mars-mps.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Mars MPS</h2>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Mars MPS</h2>" +
+
+      // === TOMBOL PLAY & RADAR SONAR VISUALIZER ===
+      "<div class='mps-audio-box'>" +
+        "<audio id='audio-mars-mps' src='sounds/Mars MPS.mp3' preload='none' onended=\"this.parentElement.querySelector('.mps-radar-viz').style.display='none'; this.parentElement.querySelector('.mps-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='mps-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.mps-radar-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR MARS MPS</span>" +
+        "</button>" +
+        "<div class='mps-radar-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.mps-play-btn').style.display='inline-flex';\">" +
+          "<span class='mps-radar-orbit'></span>" +
+          "<span class='mps-radar-pulse'></span>" +
+          "<span class='mps-radar-pulse delay'></span>" +
+          "<span class='mps-radar-core'></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Canangkan Tekadmu, Gapailah Citamu, Setinggi bintang-bintang diawan</p>" +
       "<p>Tunjukkan pribadimu gapailah hari esok, tugas sucimu telah menanti</p>" +
       "<p>Berbakti pada nusa dan bangsa, membela insan insan pancasila</p>" +

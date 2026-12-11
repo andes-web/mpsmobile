@@ -12063,15 +12063,49 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 
-  // === BAGIAN 3: SEMANGAT ===
+  // === STYLE KHUSUS TOMBOL & CHAMPION ENERGY RINGS VISUALIZER (SEMANGAT) ===
+"<style>" +
+  "@keyframes smgChampRing { 0%, 100% { transform: scale(0.75); opacity: 0.45; } 50% { transform: scale(1.25); opacity: 1; } }" +
+  "@keyframes smgStarSpin { 0% { transform: rotate(0deg) scale(0.9); } 50% { transform: rotate(180deg) scale(1.25); } 100% { transform: rotate(360deg) scale(0.9); } }" +
+  "@keyframes smgCardGlow { 0%, 100% { border-color: #38d9e8; box-shadow: 0 0 18px rgba(56, 217, 232, 0.5), inset 0 0 12px rgba(245, 158, 11, 0.25); } 50% { border-color: #ffd166; box-shadow: 0 0 28px rgba(255, 209, 102, 0.8), inset 0 0 16px rgba(56, 217, 232, 0.45); } }" +
+  ".smg-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".smg-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(56, 217, 232, 0.3), rgba(245, 158, 11, 0.28), rgba(14, 30, 60, 0.92)); border: 1.5px solid #ffd166; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; box-shadow: 0 0 18px rgba(56, 217, 232, 0.4); transition: all 0.3s ease; }" +
+  ".smg-play-btn:hover { background: linear-gradient(95deg, rgba(56, 217, 232, 0.48), rgba(245, 158, 11, 0.45), rgba(20, 40, 78, 0.96)); box-shadow: 0 0 26px rgba(255, 209, 102, 0.85); transform: scale(1.03); }" +
+  ".smg-champ-viz { display: none; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 6px 22px; border-radius: 999px; background: linear-gradient(90deg, rgba(10, 26, 48, 0.92), rgba(36, 24, 12, 0.92)); border: 1.5px solid #38d9e8; animation: smgCardGlow 1.2s ease-in-out infinite; cursor: pointer; }" +
+  ".smg-champ-viz .smg-orb { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #38d9e8; background: radial-gradient(circle, #ffffff, #38d9e8); box-shadow: 0 0 10px #38d9e8; animation: smgChampRing 0.75s ease-in-out infinite; }" +
+  ".smg-champ-viz .smg-orb:nth-child(2) { animation-delay: 0.2s; border-color: #ffd166; background: radial-gradient(circle, #ffffff, #ffd166); box-shadow: 0 0 12px #ffd166; }" +
+  ".smg-champ-viz .smg-star { font-size: 16px; color: #ffd166; text-shadow: 0 0 12px #ffd166, 0 0 22px #f59e0b; animation: smgStarSpin 1.4s linear infinite; }" +
+  ".smg-champ-viz .smg-orb:nth-child(4) { animation-delay: 0.2s; border-color: #ffd166; background: radial-gradient(circle, #ffffff, #ffd166); box-shadow: 0 0 12px #ffd166; }" +
+  ".smg-champ-viz .smg-orb:nth-child(5) { animation-delay: 0.4s; }" +
+"</style>" +
+
+// === BAGIAN 3: SEMANGAT ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-semangat.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Semangat</h2>" +
-      "<p>Tunjukkan semangatmu, kepada pasukanmu</p>" +
-      "<p>Berikan yang terbaik, kepada negaramu</p>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Semangat</h2>" +
+
+      // === TOMBOL PLAY & CHAMPION ENERGY RINGS VISUALIZER ===
+      "<div class='smg-audio-box'>" +
+        "<audio id='audio-semangat' src='sounds/Semangat.mp3' preload='none' onended=\"this.parentElement.querySelector('.smg-champ-viz').style.display='none'; this.parentElement.querySelector('.smg-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='smg-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.smg-champ-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR SEMANGAT</span>" +
+        "</button>" +
+        "<div class='smg-champ-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.smg-play-btn').style.display='inline-flex';\">" +
+          "<span class='smg-orb'></span>" +
+          "<span class='smg-orb'></span>" +
+          "<span class='smg-star'>★</span>" +
+          "<span class='smg-orb'></span>" +
+          "<span class='smg-orb'></span>" +
+        "</div>" +
+      "</div>" +
+
+      "<p>Tunjukkan semangatmu, Semangatmu!</p>" +
+	  "<p>Kepada Pasukanmu</p>" +
+      "<p>Berikan yang terbaik, Yang Terbaik!</p>" +
+	  "<p>Kepada Negaramu</p>" +
       "<p>Siapa bilang aku takut, siapa bilang aku ragu</p>" +
       "<p>aku hanya menunggu waktu, sekaranglah waktu untuk</p>" +
       "<p>menunjukkan semuanya, kan kuhadang lawan lawanku</p>" +

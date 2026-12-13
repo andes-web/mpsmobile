@@ -12388,7 +12388,77 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 
-  // === BAGIAN 7: OLAHRAGA ===
+// === STYLE KHUSUS TOMBOL & ELECTRIC ROCK RIFF VISUALIZER (ROCK N ROLL PASKIBRA) ===
+"<style>" +
+  "@keyframes rnrBoltShock { 0%, 100% { transform: scale(0.9) rotate(-8deg); color: #ffd166; text-shadow: 0 0 8px #ffd166; } 50% { transform: scale(1.3) rotate(8deg); color: #ffffff; text-shadow: 0 0 14px #38d9e8, 0 0 24px #f43f5e; } }" +
+  "@keyframes rnrAmpEqualizer { 0%, 100% { transform: scaleY(0.18); opacity: 0.6; } 35% { transform: scaleY(1); opacity: 1; } 70% { transform: scaleY(0.45); opacity: 0.85; } }" +
+  "@keyframes rnrNeonStrobe { 0%, 100% { border-color: #f43f5e; box-shadow: 0 0 18px rgba(244, 63, 94, 0.55), inset 0 0 12px rgba(56, 217, 232, 0.25); } 50% { border-color: #38d9e8; box-shadow: 0 0 28px rgba(56, 217, 232, 0.85), inset 0 0 16px rgba(244, 63, 94, 0.4); } }" +
+  ".rnr-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".rnr-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(244, 63, 94, 0.35), rgba(56, 217, 232, 0.25), rgba(14, 30, 60, 0.92)); border: 1.5px solid #f43f5e; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; box-shadow: 0 0 16px rgba(244, 63, 94, 0.45); transition: all 0.3s ease; }" +
+  ".rnr-play-btn:hover { background: linear-gradient(95deg, rgba(244, 63, 94, 0.55), rgba(56, 217, 232, 0.4), rgba(20, 40, 78, 0.96)); box-shadow: 0 0 26px rgba(56, 217, 232, 0.8); transform: scale(1.03); }" +
+  ".rnr-rock-viz { display: none; align-items: center; justify-content: center; gap: 5px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(32, 12, 28, 0.94), rgba(10, 24, 46, 0.94)); border: 1.5px solid #f43f5e; animation: rnrNeonStrobe 0.9s ease-in-out infinite; cursor: pointer; }" +
+  ".rnr-rock-viz .rnr-bolt { font-size: 15px; line-height: 1; animation: rnrBoltShock 0.55s ease-in-out infinite; }" +
+  ".rnr-rock-viz .rnr-eq { width: 3.5px; height: 100%; border-radius: 2px; background: linear-gradient(to top, #f43f5e 0%, #ffd166 55%, #38d9e8 100%); box-shadow: 0 0 8px rgba(244, 63, 94, 0.85); animation: rnrAmpEqualizer 0.55s ease-in-out infinite; }" +
+  ".rnr-rock-viz .rnr-eq:nth-child(2) { height: 60%; animation-delay: 0.08s; }" +
+  ".rnr-rock-viz .rnr-eq:nth-child(3) { height: 95%; animation-delay: 0.22s; }" +
+  ".rnr-rock-viz .rnr-eq:nth-child(4) { height: 45%; animation-delay: 0.14s; }" +
+  ".rnr-rock-viz .rnr-eq:nth-child(5) { height: 100%; animation-delay: 0.30s; width: 4px; }" +
+  ".rnr-rock-viz .rnr-eq:nth-child(6) { height: 75%; animation-delay: 0.05s; }" +
+  ".rnr-rock-viz .rnr-eq:nth-child(7) { height: 90%; animation-delay: 0.18s; }" +
+"</style>" +
+
+// === BATAS PEMISAH HOLOGRAM 3D ===
+  "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
+    "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
+    "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +
+    "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
+  "</div>" +
+
+  // === BAGIAN 7: ROCK N ROLL PASKIBRA ===
+  "<div class='paskibra-scene-card'>" +
+    "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-rock-n-roll.jpg');\"></div>" +
+    "<div class='paskibra-scene-overlay'></div>" +
+    "<div class='paskibra-scene-scan'></div>" +
+    "<div class='paskibra-scene-content'>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Rock n Roll Paskibra</h2>" +
+
+      // === TOMBOL PLAY & ELECTRIC ROCK RIFF VISUALIZER ===
+      "<div class='rnr-audio-box'>" +
+        "<audio id='audio-rock-paskibra' src='sounds/Rock Paskibra.mp3' preload='none' onended=\"this.parentElement.querySelector('.rnr-rock-viz').style.display='none'; this.parentElement.querySelector('.rnr-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='rnr-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.rnr-rock-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR ROCK PASKIBRA</span>" +
+        "</button>" +
+        "<div class='rnr-rock-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.rnr-play-btn').style.display='inline-flex';\">" +
+          "<span class='rnr-bolt'>⚡</span>" +
+          "<span class='rnr-eq'></span>" +
+          "<span class='rnr-eq'></span>" +
+          "<span class='rnr-eq'></span>" +
+          "<span class='rnr-eq'></span>" +
+          "<span class='rnr-eq'></span>" +
+          "<span class='rnr-eq'></span>" +
+          "<span class='rnr-bolt'>⚡</span>" +
+        "</div>" +
+      "</div>" +
+
+      "<p>Maju Kedepan, Mundur Kebelakang, Hormat kiri, balik kanan</p>" +
+      "<p>Oh indahnya 2x, Hormat kepada pelatih yang didepan</p>" +
+      "<p>Hadap Kekiri, Hadap Kekanan, serong kiri serong kanan</p>" +
+      "<p>oh letihnya 2x, Panas terik matahari dilapangan</p>" +
+      "<p>Paskibra, Pasukan Pengibar Bendera</p>" +
+      "<p>Siang malam, selalu siap menjaga</p>" +
+      "<p style='margin-bottom:0;'>Merah putih, Harus tetap Berkibar</p>" +
+    "</div>" +
+  "</div>" +
+  "</div>" +
+
+  // === BATAS PEMISAH HOLOGRAM 3D ===
+  "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
+    "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
+    "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +
+    "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
+  "</div>" +
+
+  // === BAGIAN 8: OLAHRAGA ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-olahraga.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12450,77 +12520,7 @@ content: `
     "</div>" +
   "</div>" +
 
-  // === STYLE KHUSUS TOMBOL & ELECTRIC ROCK RIFF VISUALIZER (ROCK N ROLL PASKIBRA) ===
-"<style>" +
-  "@keyframes rnrBoltShock { 0%, 100% { transform: scale(0.9) rotate(-8deg); color: #ffd166; text-shadow: 0 0 8px #ffd166; } 50% { transform: scale(1.3) rotate(8deg); color: #ffffff; text-shadow: 0 0 14px #38d9e8, 0 0 24px #f43f5e; } }" +
-  "@keyframes rnrAmpEqualizer { 0%, 100% { transform: scaleY(0.18); opacity: 0.6; } 35% { transform: scaleY(1); opacity: 1; } 70% { transform: scaleY(0.45); opacity: 0.85; } }" +
-  "@keyframes rnrNeonStrobe { 0%, 100% { border-color: #f43f5e; box-shadow: 0 0 18px rgba(244, 63, 94, 0.55), inset 0 0 12px rgba(56, 217, 232, 0.25); } 50% { border-color: #38d9e8; box-shadow: 0 0 28px rgba(56, 217, 232, 0.85), inset 0 0 16px rgba(244, 63, 94, 0.4); } }" +
-  ".rnr-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
-  ".rnr-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(244, 63, 94, 0.35), rgba(56, 217, 232, 0.25), rgba(14, 30, 60, 0.92)); border: 1.5px solid #f43f5e; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; box-shadow: 0 0 16px rgba(244, 63, 94, 0.45); transition: all 0.3s ease; }" +
-  ".rnr-play-btn:hover { background: linear-gradient(95deg, rgba(244, 63, 94, 0.55), rgba(56, 217, 232, 0.4), rgba(20, 40, 78, 0.96)); box-shadow: 0 0 26px rgba(56, 217, 232, 0.8); transform: scale(1.03); }" +
-  ".rnr-rock-viz { display: none; align-items: center; justify-content: center; gap: 5px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(32, 12, 28, 0.94), rgba(10, 24, 46, 0.94)); border: 1.5px solid #f43f5e; animation: rnrNeonStrobe 0.9s ease-in-out infinite; cursor: pointer; }" +
-  ".rnr-rock-viz .rnr-bolt { font-size: 15px; line-height: 1; animation: rnrBoltShock 0.55s ease-in-out infinite; }" +
-  ".rnr-rock-viz .rnr-eq { width: 3.5px; height: 100%; border-radius: 2px; background: linear-gradient(to top, #f43f5e 0%, #ffd166 55%, #38d9e8 100%); box-shadow: 0 0 8px rgba(244, 63, 94, 0.85); animation: rnrAmpEqualizer 0.55s ease-in-out infinite; }" +
-  ".rnr-rock-viz .rnr-eq:nth-child(2) { height: 60%; animation-delay: 0.08s; }" +
-  ".rnr-rock-viz .rnr-eq:nth-child(3) { height: 95%; animation-delay: 0.22s; }" +
-  ".rnr-rock-viz .rnr-eq:nth-child(4) { height: 45%; animation-delay: 0.14s; }" +
-  ".rnr-rock-viz .rnr-eq:nth-child(5) { height: 100%; animation-delay: 0.30s; width: 4px; }" +
-  ".rnr-rock-viz .rnr-eq:nth-child(6) { height: 75%; animation-delay: 0.05s; }" +
-  ".rnr-rock-viz .rnr-eq:nth-child(7) { height: 90%; animation-delay: 0.18s; }" +
-"</style>" +
-
-// === BATAS PEMISAH HOLOGRAM 3D ===
-  "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
-    "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
-    "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +
-    "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
-  "</div>" +
-
-  // === BAGIAN 2: ROCK N ROLL PASKIBRA ===
-  "<div class='paskibra-scene-card'>" +
-    "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-rock-n-roll.jpg');\"></div>" +
-    "<div class='paskibra-scene-overlay'></div>" +
-    "<div class='paskibra-scene-scan'></div>" +
-    "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Rock n Roll Paskibra</h2>" +
-
-      // === TOMBOL PLAY & ELECTRIC ROCK RIFF VISUALIZER ===
-      "<div class='rnr-audio-box'>" +
-        "<audio id='audio-rock-paskibra' src='sounds/Rock Paskibra.mp3' preload='none' onended=\"this.parentElement.querySelector('.rnr-rock-viz').style.display='none'; this.parentElement.querySelector('.rnr-play-btn').style.display='inline-flex';\"></audio>" +
-        "<button type='button' class='rnr-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.rnr-rock-viz').style.display='inline-flex';\">" +
-          "<span>▶</span><span>PUTAR ROCK PASKIBRA</span>" +
-        "</button>" +
-        "<div class='rnr-rock-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.rnr-play-btn').style.display='inline-flex';\">" +
-          "<span class='rnr-bolt'>⚡</span>" +
-          "<span class='rnr-eq'></span>" +
-          "<span class='rnr-eq'></span>" +
-          "<span class='rnr-eq'></span>" +
-          "<span class='rnr-eq'></span>" +
-          "<span class='rnr-eq'></span>" +
-          "<span class='rnr-eq'></span>" +
-          "<span class='rnr-bolt'>⚡</span>" +
-        "</div>" +
-      "</div>" +
-
-      "<p>Maju Kedepan, Mundur Kebelakang, Hormat kiri, balik kanan</p>" +
-      "<p>Oh indahnya 2x, Hormat kepada pelatih yang didepan</p>" +
-      "<p>Hadap Kekiri, Hadap Kekanan, serong kiri serong kanan</p>" +
-      "<p>oh letihnya 2x, Panas terik matahari dilapangan</p>" +
-      "<p>Paskibra, Pasukan Pengibar Bendera</p>" +
-      "<p>Siang malam, selalu siap menjaga</p>" +
-      "<p style='margin-bottom:0;'>Merah putih, Harus tetap Berkibar</p>" +
-    "</div>" +
-  "</div>" +
-  "</div>" +
-
-  // === BATAS PEMISAH HOLOGRAM 3D ===
-  "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
-    "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
-    "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +
-    "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
-  "</div>" +
-
-  // === BAGIAN 3: TONG TONG ===
+  // === BAGIAN 2: TONG TONG ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-tong-tong.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12540,7 +12540,7 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 
-  // === BAGIAN 4: ABOLITY ===
+  // === BAGIAN 3: ABOLITY ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-abolity.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12565,7 +12565,7 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 
-// === BAGIAN 5: AKI NINI ===
+// === BAGIAN 4: AKI NINI ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-akinini.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12589,7 +12589,7 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 	  
-  // === BAGIAN 6: AMA PONDO ===
+  // === BAGIAN 5: AMA PONDO ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-ama-pondo.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +

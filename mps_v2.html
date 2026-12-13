@@ -11752,14 +11752,49 @@ content: `
     "@media (max-width: 680px) { .paskibra-scene-content { max-width: 100%; } .paskibra-scene-overlay { background: linear-gradient(180deg, rgba(8, 18, 36, 0.86) 0%, rgba(8, 18, 36, 0.78) 70%, rgba(8, 18, 36, 0.65) 100%); } .paskibra-scene-bg { background-position: center bottom; } }" +
   "</style>" +
 
-  // === BAGIAN 1: GEMBLENGAN (Background Pasukan Digembleng Instruktur) ===
+  // === STYLE KHUSUS TOMBOL & SACRED CANDLE FLAME VISUALIZER (GEMBLENGAN) ===
+"<style>" +
+  "@keyframes gmbFlamePulse { 0%, 100% { transform: scale(0.85); opacity: 0.6; filter: drop-shadow(0 0 6px #ffd166); } 50% { transform: scale(1.22); opacity: 1; filter: drop-shadow(0 0 16px #ffd166) drop-shadow(0 0 24px #f59e0b); } }" +
+  "@keyframes gmbBarRise { 0%, 100% { transform: scaleY(0.25); opacity: 0.6; } 50% { transform: scaleY(1); opacity: 1; } }" +
+  "@keyframes gmbHoloAura { 0%, 100% { border-color: #38d9e8; box-shadow: 0 0 16px rgba(56, 217, 232, 0.45), inset 0 0 10px rgba(255, 209, 102, 0.2); } 50% { border-color: #ffd166; box-shadow: 0 0 26px rgba(255, 209, 102, 0.75), inset 0 0 14px rgba(56, 217, 232, 0.35); } }" +
+  ".gmb-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".gmb-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(56, 217, 232, 0.28), rgba(245, 158, 11, 0.25), rgba(14, 30, 60, 0.90)); border: 1.5px solid #38d9e8; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; box-shadow: 0 0 16px rgba(56, 217, 232, 0.35); transition: all 0.3s ease; }" +
+  ".gmb-play-btn:hover { background: linear-gradient(95deg, rgba(56, 217, 232, 0.42), rgba(245, 158, 11, 0.35), rgba(20, 40, 78, 0.95)); box-shadow: 0 0 24px rgba(56, 217, 232, 0.7); transform: scale(1.03); }" +
+  ".gmb-flame-viz { display: none; align-items: center; justify-content: center; gap: 5px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(12, 18, 36, 0.92), rgba(34, 22, 14, 0.92)); border: 1.5px solid #38d9e8; animation: gmbHoloAura 1.4s ease-in-out infinite; cursor: pointer; }" +
+  ".gmb-flame-viz .gmb-flame-icon { font-size: 15px; color: #ffd166; animation: gmbFlamePulse 0.85s ease-in-out infinite; line-height: 1; margin-right: 2px; }" +
+  ".gmb-flame-viz .gmb-bar { width: 3.5px; height: 100%; border-radius: 2px; background: linear-gradient(to top, #38d9e8, #ffd166); box-shadow: 0 0 8px #38d9e8; animation: gmbBarRise 0.8s ease-in-out infinite; }" +
+  ".gmb-flame-viz .gmb-bar:nth-child(2) { height: 45%; animation-delay: 0.15s; }" +
+  ".gmb-flame-viz .gmb-bar:nth-child(3) { height: 75%; animation-delay: 0.30s; }" +
+  ".gmb-flame-viz .gmb-bar:nth-child(4) { height: 100%; animation-delay: 0.05s; width: 4px; }" +
+  ".gmb-flame-viz .gmb-bar:nth-child(5) { height: 75%; animation-delay: 0.20s; }" +
+  ".gmb-flame-viz .gmb-bar:nth-child(6) { height: 45%; animation-delay: 0.35s; }" +
+"</style>" +
+
+// === BAGIAN 1: GEMBLENGAN (Background Pasukan Digembleng Instruktur) ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-gemblengan.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-grid'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.8);'>Gemblengan</h2>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.8);'>Gemblengan</h2>" +
+
+      // === TOMBOL PLAY & SACRED CANDLE FLAME VISUALIZER ===
+      "<div class='gmb-audio-box'>" +
+        "<audio id='audio-gemblengan' src='sounds/Gemblengan.mp3' preload='none' onended=\"this.parentElement.querySelector('.gmb-flame-viz').style.display='none'; this.parentElement.querySelector('.gmb-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='gmb-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.gmb-flame-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR GEMBLENGAN</span>" +
+        "</button>" +
+        "<div class='gmb-flame-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.gmb-play-btn').style.display='inline-flex';\">" +
+          "<span class='gmb-flame-icon'>🔥</span>" +
+          "<span class='gmb-bar'></span>" +
+          "<span class='gmb-bar'></span>" +
+          "<span class='gmb-bar'></span>" +
+          "<span class='gmb-bar'></span>" +
+          "<span class='gmb-bar'></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Daku Kini Tiada Berarti Hidup Didalam Gemblengan</p>" +
       "<p>Siang Malam Dirundung Malang Bagai didalam Asuhan</p>" +
       "<p>Datang Terang Penyuluh Hati Kuatkan Iman Selalu</p>" +
@@ -11769,6 +11804,7 @@ content: `
       "<p>Datang Terang Penyuluh Hati Kuatkan Iman Selalu</p>" +
       "<p style='margin-bottom:0;'>Tabahkanlah Lapangkan Dada Jauh Dari Putus Asa</p>" +
     "</div>" +
+  "</div>" +
   "</div>" +
 
   // === STYLE KHUSUS TOMBOL & FAREWELL WAVES VISUALIZER (SAYONARA 1) ===

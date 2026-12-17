@@ -12451,25 +12451,60 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 
+// === STYLE KHUSUS TOMBOL & GRATITUDE SALUTE HARMONY VISUALIZER (TERIMA KASIH) ===
+"<style>" +
+  "@keyframes tmkSaluteWave { 0%, 100% { transform: scaleY(0.28); opacity: 0.65; } 50% { transform: scaleY(1); opacity: 1; } }" +
+  "@keyframes tmkGoldGlow { 0%, 100% { border-color: #38d9e8; box-shadow: 0 0 16px rgba(56, 217, 232, 0.45), inset 0 0 10px rgba(255, 209, 102, 0.2); } 50% { border-color: #ffd166; box-shadow: 0 0 26px rgba(255, 209, 102, 0.8), inset 0 0 14px rgba(56, 217, 232, 0.35); } }" +
+  ".tmk-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".tmk-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(56, 217, 232, 0.3), rgba(255, 209, 102, 0.25), rgba(14, 30, 60, 0.92)); border: 1.5px solid #38d9e8; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; text-decoration: none; box-shadow: 0 0 16px rgba(56, 217, 232, 0.4); transition: all 0.3s ease; }" +
+  ".tmk-play-btn:hover { background: linear-gradient(95deg, rgba(56, 217, 232, 0.48), rgba(255, 209, 102, 0.4), rgba(20, 40, 78, 0.96)); box-shadow: 0 0 24px rgba(255, 209, 102, 0.8); transform: scale(1.03); }" +
+  ".tmk-harmony-viz { display: none; align-items: center; justify-content: center; gap: 4px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(10, 24, 46, 0.92), rgba(28, 22, 16, 0.92)); border: 1.5px solid #38d9e8; animation: tmkGoldGlow 1.3s ease-in-out infinite; cursor: pointer; }" +
+  ".tmk-harmony-viz .tmk-bar { width: 3.5px; height: 100%; border-radius: 99px; background: linear-gradient(to top, #38d9e8, #ffffff 55%, #ffd166); box-shadow: 0 0 8px rgba(56, 217, 232, 0.8); animation: tmkSaluteWave 0.8s ease-in-out infinite; }" +
+  ".tmk-harmony-viz .tmk-bar:nth-child(1) { height: 35%; animation-delay: 0.25s; }" +
+  ".tmk-harmony-viz .tmk-bar:nth-child(2) { height: 60%; animation-delay: 0.15s; }" +
+  ".tmk-harmony-viz .tmk-bar:nth-child(3) { height: 85%; animation-delay: 0.05s; }" +
+  ".tmk-harmony-viz .tmk-bar:nth-child(4) { height: 100%; animation-delay: 0.00s; width: 4px; }" +
+  ".tmk-harmony-viz .tmk-bar:nth-child(5) { height: 85%; animation-delay: 0.05s; }" +
+  ".tmk-harmony-viz .tmk-bar:nth-child(6) { height: 60%; animation-delay: 0.15s; }" +
+  ".tmk-harmony-viz .tmk-bar:nth-child(7) { height: 35%; animation-delay: 0.25s; }" +
+"</style>" +
+
 // === BAGIAN 8: TERIMA KASIH ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-terimakasih.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin:0 0 15px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Terimakasih</h2>" +
+      "<h2 style='text-align:left !important; margin:0 0 4px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Terimakasih</h2>" +
+
+      // === TOMBOL PLAY SUNO LINK & GRATITUDE SALUTE VISUALIZER ===
+      "<div class='tmk-audio-box'>" +
+        "<a href='https://suno.com/s/9WH0PROnB9hB1vGR' target='_blank' rel='noopener noreferrer' class='tmk-play-btn' onclick=\"var box=this.parentElement; this.style.display='none'; box.querySelector('.tmk-harmony-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR TERIMA KASIH</span>" +
+        "</a>" +
+        "<div class='tmk-harmony-viz' title='Klik untuk mereset tombol' onclick=\"var box=this.parentElement; this.style.display='none'; box.querySelector('.tmk-play-btn').style.display='inline-flex';\">" +
+          "<span class='tmk-bar'></span>" +
+          "<span class='tmk-bar'></span>" +
+          "<span class='tmk-bar'></span>" +
+          "<span class='tmk-bar'></span>" +
+          "<span class='tmk-bar'></span>" +
+          "<span class='tmk-bar'></span>" +
+          "<span class='tmk-bar'></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Terima kasih akang, Terima kasih akang</p>" +
       "<p>Terima kasih, Kami Ucapkan</p>" +
-	  "<p>Terima kasih akang, Terima kasih akang</p>" +
+      "<p>Terima kasih akang, Terima kasih akang</p>" +
       "<p>Terima kasih, Kami Ucapkan</p>" +
-	  "<p>Salam, salam</p>" +
+      "<p>Salam, salam</p>" +
       "<p>Terimalah salam dari kami</p>" +
-	  "<p>Yang ingin maju bersama-sama</p>" +
+      "<p>Yang ingin maju bersama-sama</p>" +
       "<p>Terimalah salam dari kami</p>" +
       "<p style='margin-bottom:0;'>Yang ingin maju bersama-sama</p>" +
     "</div>" +
    "</div>" +
-	  
+
   // === BATAS PEMISAH HOLOGRAM 3D ===
   "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +

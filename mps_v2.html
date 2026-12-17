@@ -2404,7 +2404,7 @@ content: `
           {
             title: "Surat untuk Diri & OrTu", 
             content: '<h4>Membangun Koneksi Emosional</h4>' +
-         '<p>Aktivitas menulis surat yang diarahkan untuk mengekspresikan harapan, ketakutan, dan rasa terima kasih kepada diri sendiri dan orang tua. Membantu peserta menyadari pengorbanan dan dukungan keluarga.</p>' +
+         '<p>Aktivitas menulis surat yang diarahkan untuk mengekspresikan harapan, ketakutan, dan rasa  kepada diri sendiri dan orang tua. Membantu peserta menyadari pengorbanan dan dukungan keluarga.</p>' +
          '<div style="width:100%;max-width:900px;margin:20px auto;text-align:center;">' +
          '<img src="./images/SesiSurat.png" alt="Sesi Surat - Membangun Koneksi Emosional" style="display:block;width:100%;height:auto;border-radius:12px;margin:0 auto;" onerror="this.alt=\'Gambar SesiSurat.png tidak ditemukan. Periksa folder images.\';">' +
          '</div>',
@@ -12455,7 +12455,7 @@ content: `
 "<style>" +
   "@keyframes tmkSaluteWave { 0%, 100% { transform: scaleY(0.28); opacity: 0.65; } 50% { transform: scaleY(1); opacity: 1; } }" +
   "@keyframes tmkGoldGlow { 0%, 100% { border-color: #38d9e8; box-shadow: 0 0 16px rgba(56, 217, 232, 0.45), inset 0 0 10px rgba(255, 209, 102, 0.2); } 50% { border-color: #ffd166; box-shadow: 0 0 26px rgba(255, 209, 102, 0.8), inset 0 0 14px rgba(56, 217, 232, 0.35); } }" +
-  ".tmk-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".tmk-audio-box { margin: 12px 0 18px; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; }" +
   ".tmk-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(56, 217, 232, 0.3), rgba(255, 209, 102, 0.25), rgba(14, 30, 60, 0.92)); border: 1.5px solid #38d9e8; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; text-decoration: none; box-shadow: 0 0 16px rgba(56, 217, 232, 0.4); transition: all 0.3s ease; }" +
   ".tmk-play-btn:hover { background: linear-gradient(95deg, rgba(56, 217, 232, 0.48), rgba(255, 209, 102, 0.4), rgba(20, 40, 78, 0.96)); box-shadow: 0 0 24px rgba(255, 209, 102, 0.8); transform: scale(1.03); }" +
   ".tmk-harmony-viz { display: none; align-items: center; justify-content: center; gap: 4px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(10, 24, 46, 0.92), rgba(28, 22, 16, 0.92)); border: 1.5px solid #38d9e8; animation: tmkGoldGlow 1.3s ease-in-out infinite; cursor: pointer; }" +
@@ -12467,6 +12467,7 @@ content: `
   ".tmk-harmony-viz .tmk-bar:nth-child(5) { height: 85%; animation-delay: 0.05s; }" +
   ".tmk-harmony-viz .tmk-bar:nth-child(6) { height: 60%; animation-delay: 0.15s; }" +
   ".tmk-harmony-viz .tmk-bar:nth-child(7) { height: 35%; animation-delay: 0.25s; }" +
+  ".tmk-suno-frame { display: none; width: 100%; max-width: 340px; border-radius: 12px; overflow: hidden; border: 1.5px solid #38d9e8; box-shadow: 0 0 16px rgba(56, 217, 232, 0.35); background: rgba(10, 24, 46, 0.9); }" +
 "</style>" +
 
 // === BAGIAN 8: TERIMA KASIH ===
@@ -12477,12 +12478,12 @@ content: `
     "<div class='paskibra-scene-content'>" +
       "<h2 style='text-align:left !important; margin:0 0 4px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Terimakasih</h2>" +
 
-      // === TOMBOL PLAY SUNO LINK & GRATITUDE SALUTE VISUALIZER ===
+      // === TOMBOL PLAY & EMBED MINI SUNO (MUNCUL SAAT DIKLIK) ===
       "<div class='tmk-audio-box'>" +
-        "<a href='https://suno.com/s/9WH0PROnB9hB1vGR' target='_blank' rel='noopener noreferrer' class='tmk-play-btn' onclick=\"var box=this.parentElement; this.style.display='none'; box.querySelector('.tmk-harmony-viz').style.display='inline-flex';\">" +
+        "<button type='button' class='tmk-play-btn' onclick=\"var box=this.parentElement; this.style.display='none'; box.querySelector('.tmk-harmony-viz').style.display='inline-flex'; box.querySelector('.tmk-suno-frame').style.display='block';\">" +
           "<span>▶</span><span>PUTAR TERIMA KASIH</span>" +
-        "</a>" +
-        "<div class='tmk-harmony-viz' title='Klik untuk mereset tombol' onclick=\"var box=this.parentElement; this.style.display='none'; box.querySelector('.tmk-play-btn').style.display='inline-flex';\">" +
+        "</button>" +
+        "<div class='tmk-harmony-viz' title='Klik untuk menutup player' onclick=\"var box=this.parentElement; this.style.display='none'; box.querySelector('.tmk-suno-frame').style.display='none'; box.querySelector('.tmk-play-btn').style.display='inline-flex';\">" +
           "<span class='tmk-bar'></span>" +
           "<span class='tmk-bar'></span>" +
           "<span class='tmk-bar'></span>" +
@@ -12490,6 +12491,9 @@ content: `
           "<span class='tmk-bar'></span>" +
           "<span class='tmk-bar'></span>" +
           "<span class='tmk-bar'></span>" +
+        "</div>" +
+        "<div class='tmk-suno-frame'>" +
+          "<iframe src='https://suno.com/s/9WH0PROnB9hB1vGR' style='width:100%; height:140px; border:none;' allow='autoplay'></iframe>" +
         "</div>" +
       "</div>" +
 
@@ -12503,7 +12507,7 @@ content: `
       "<p>Terimalah salam dari kami</p>" +
       "<p style='margin-bottom:0;'>Yang ingin maju bersama-sama</p>" +
     "</div>" +
-   "</div>" +
+  "</div>" +
 
   // === BATAS PEMISAH HOLOGRAM 3D ===
   "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
@@ -12511,7 +12515,6 @@ content: `
     "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
-
 	  
 	  
   // === BAGIAN 9: OLAHRAGA ===

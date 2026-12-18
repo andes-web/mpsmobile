@@ -12736,22 +12736,60 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 
+// === STYLE KHUSUS TOMBOL & PLAYFUL DUEL BOUNCE VISUALIZER (PISANG VS SERABI) ===
+"<style>" +
+  "@keyframes psrBounce { 0%, 100% { transform: scaleY(0.25); opacity: 0.7; } 50% { transform: scaleY(1); opacity: 1; } }" +
+  "@keyframes psrDuelGlow { 0%, 100% { border-color: #ffd43b; box-shadow: 0 0 16px rgba(255, 212, 59, 0.5), inset 0 0 10px rgba(216, 245, 162, 0.25); } 50% { border-color: #94d82d; box-shadow: 0 0 24px rgba(148, 216, 45, 0.75), inset 0 0 12px rgba(255, 212, 59, 0.35); } }" +
+  ".psr-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".psr-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(255, 212, 59, 0.3), rgba(148, 216, 45, 0.25), rgba(14, 30, 60, 0.92)); border: 1.5px solid #ffd43b; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; text-decoration: none; box-shadow: 0 0 16px rgba(255, 212, 59, 0.45); transition: all 0.3s ease; }" +
+  ".psr-play-btn:hover { background: linear-gradient(95deg, rgba(255, 212, 59, 0.48), rgba(148, 216, 45, 0.4), rgba(20, 40, 78, 0.96)); box-shadow: 0 0 24px rgba(148, 216, 45, 0.8); transform: scale(1.03); }" +
+  ".psr-duel-viz { display: none; align-items: center; justify-content: center; gap: 5px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(36, 30, 10, 0.92), rgba(16, 34, 20, 0.92)); border: 1.5px solid #ffd43b; animation: psrDuelGlow 1.1s ease-in-out infinite; cursor: pointer; }" +
+  ".psr-duel-viz .psr-bar { width: 4px; height: 100%; border-radius: 99px; animation: psrBounce 0.55s ease-in-out infinite; }" +
+  ".psr-duel-viz .psr-bar:nth-child(odd) { background: linear-gradient(to top, #f08c00, #ffd43b, #fff9db); box-shadow: 0 0 8px rgba(255, 212, 59, 0.85); }" +
+  ".psr-duel-viz .psr-bar:nth-child(even) { background: linear-gradient(to top, #38d9e8, #94d82d, #f4fce3); box-shadow: 0 0 8px rgba(148, 216, 45, 0.85); }" +
+  ".psr-duel-viz .psr-bar:nth-child(1) { height: 55%; animation-delay: 0.00s; }" +
+  ".psr-duel-viz .psr-bar:nth-child(2) { height: 85%; animation-delay: 0.25s; }" +
+  ".psr-duel-viz .psr-bar:nth-child(3) { height: 100%; animation-delay: 0.10s; }" +
+  ".psr-duel-viz .psr-bar:nth-child(4) { height: 70%; animation-delay: 0.35s; }" +
+  ".psr-duel-viz .psr-bar:nth-child(5) { height: 100%; animation-delay: 0.15s; }" +
+  ".psr-duel-viz .psr-bar:nth-child(6) { height: 80%; animation-delay: 0.30s; }" +
+  ".psr-duel-viz .psr-bar:nth-child(7) { height: 50%; animation-delay: 0.05s; }" +
+"</style>" +
+
 // === BAGIAN 6: PISANG VS SERABI ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-pisangserabi.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin:0 0 15px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Pisang vs Serabi</h2>" +
+      "<h2 style='text-align:left !important; margin:0 0 4px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Pisang vs Serabi</h2>" +
+
+      // === TOMBOL PLAY MP3 LOKAL & PLAYFUL DUEL BOUNCE VISUALIZER ===
+      "<div class='psr-audio-box'>" +
+        "<audio id='audio-pisangserabi' src='sounds/Pisang Serabi.mp3' preload='none' onended=\"this.parentElement.querySelector('.psr-duel-viz').style.display='none'; this.parentElement.querySelector('.psr-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='psr-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.psr-duel-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR PISANG VS SERABI</span>" +
+        "</button>" +
+        "<div class='psr-duel-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.psr-play-btn').style.display='inline-flex';\">" +
+          "<span class='psr-bar'></span>" +
+          "<span class='psr-bar'></span>" +
+          "<span class='psr-bar'></span>" +
+          "<span class='psr-bar'></span>" +
+          "<span class='psr-bar'></span>" +
+          "<span class='psr-bar'></span>" +
+          "<span class='psr-bar'></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Aku punya pisang, Pisangku pisang raja</p>" +
       "<p>Walau sebiji, Tapi rajanya pisang</p>" +
-	  "<p>Aku punya kue, kueku kue serabi</p>" +
+      "<p>Aku punya kue, kueku kue serabi</p>" +
       "<p>Walau sebiji, Tapi toh minta lagi</p>" +
-	  "<p>Aku punya pisang, Aku punya serabi</p>" +
+      "<p>Aku punya pisang, Aku punya serabi</p>" +
       "<p style='margin-bottom:0;'>Kalau begitu, kita sama sama punya</p>" +
     "</div>" +
-   "</div>" +
-	  
+  "</div>" +
+
   // === BATAS PEMISAH HOLOGRAM 3D ===
   "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +

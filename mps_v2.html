@@ -11943,25 +11943,61 @@ content: `
   "</div>" +
 
 
+// === STYLE KHUSUS TOMBOL & HEROIC CRIMSON SALUTE VISUALIZER (TINGGALKAN AYAH DAN IBU) ===
+"<style>" +
+  "@keyframes taiMarchWave { 0%, 100% { transform: scaleY(0.25); opacity: 0.65; } 50% { transform: scaleY(1); opacity: 1; } }" +
+  "@keyframes taiHeroGlow { 0%, 100% { border-color: #ff4d4f; box-shadow: 0 0 16px rgba(255, 77, 79, 0.5), inset 0 0 10px rgba(255, 209, 102, 0.2); } 50% { border-color: #ffd166; box-shadow: 0 0 26px rgba(255, 209, 102, 0.85), inset 0 0 14px rgba(255, 77, 79, 0.4); } }" +
+  ".tai-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".tai-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(224, 49, 49, 0.45), rgba(255, 209, 102, 0.25), rgba(14, 24, 46, 0.94)); border: 1.5px solid #ff4d4f; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; text-decoration: none; box-shadow: 0 0 16px rgba(255, 77, 79, 0.45); transition: all 0.3s ease; }" +
+  ".tai-play-btn:hover { background: linear-gradient(95deg, rgba(224, 49, 49, 0.65), rgba(255, 209, 102, 0.42), rgba(24, 34, 60, 0.96)); box-shadow: 0 0 24px rgba(255, 209, 102, 0.85); transform: scale(1.03); }" +
+  ".tai-hero-viz { display: none; align-items: center; justify-content: center; gap: 4.5px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(38, 12, 16, 0.94), rgba(20, 24, 38, 0.94)); border: 1.5px solid #ff4d4f; animation: taiHeroGlow 1.1s ease-in-out infinite; cursor: pointer; }" +
+  ".tai-hero-viz .tai-bar { width: 3.5px; height: 100%; border-radius: 99px; background: linear-gradient(to top, #c92a2a, #ff6b6b 45%, #ffffff 78%, #ffd166); box-shadow: 0 0 8px rgba(255, 77, 79, 0.85); animation: taiMarchWave 0.65s ease-in-out infinite; }" +
+  ".tai-hero-viz .tai-bar:nth-child(1) { height: 40%; animation-delay: 0.00s; }" +
+  ".tai-hero-viz .tai-bar:nth-child(2) { height: 75%; animation-delay: 0.12s; }" +
+  ".tai-hero-viz .tai-bar:nth-child(3) { height: 95%; animation-delay: 0.24s; }" +
+  ".tai-hero-viz .tai-bar:nth-child(4) { height: 100%; animation-delay: 0.36s; width: 4px; }" +
+  ".tai-hero-viz .tai-bar:nth-child(5) { height: 90%; animation-delay: 0.24s; }" +
+  ".tai-hero-viz .tai-bar:nth-child(6) { height: 70%; animation-delay: 0.12s; }" +
+  ".tai-hero-viz .tai-bar:nth-child(7) { height: 40%; animation-delay: 0.00s; }" +
+"</style>" +
+
 // === BAGIAN 2: TINGGALKAN AYAH DAN IBU ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-tinggalkan.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin:0 0 15px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Tinggalkan Ayah dan Ibu</h2>" +
+      "<h2 style='text-align:left !important; margin:0 0 4px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Tinggalkan Ayah dan Ibu</h2>" +
+
+      // === TOMBOL PLAY MP3 LOKAL & HEROIC CRIMSON SALUTE VISUALIZER ===
+      "<div class='tai-audio-box'>" +
+        "<audio id='audio-tinggalkan' src='sounds/Tinggalkan Ayah dan Ibu.mp3' preload='none' onended=\"this.parentElement.querySelector('.tai-hero-viz').style.display='none'; this.parentElement.querySelector('.tai-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='tai-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.tai-hero-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR TINGGALKAN AYAH & IBU</span>" +
+        "</button>" +
+        "<div class='tai-hero-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.tai-play-btn').style.display='inline-flex';\">" +
+          "<span class='tai-bar'></span>" +
+          "<span class='tai-bar'></span>" +
+          "<span class='tai-bar'></span>" +
+          "<span class='tai-bar'></span>" +
+          "<span class='tai-bar'></span>" +
+          "<span class='tai-bar'></span>" +
+          "<span class='tai-bar'></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Tinggalkan ayah, tinggalkan ibu, Ijinkan kami pergi berjuang</p>" +
       "<p>Dibawah kibaran sang merah putih, Majulah ayo maju menyerbu</p>" +
       "<p>Serbu, Tidak kembali pulang, sebelum kita yang menang (pasti menang)</p>" +
-	  "<p>Walau mayat terdampar dimedan perang, Untuk bangsa kami kan berjuang</p>" +
+      "<p>Walau mayat terdampar dimedan perang, Untuk bangsa kami kan berjuang</p>" +
       "<p>Maju ayo maju ayo terus maju, Singkirkanlah dia, dia, dia</p>" +
       "<p>Kikis, habislah mereka, Musuh Negara</p>" +
-	  "<p>Wahai kawanku, Paskibra yang perkasa, dimana engkau berada</p>" +
+      "<p>Wahai kawanku, Paskibra yang perkasa, dimana engkau berada</p>" +
       "<p style='margin-bottom:0;'>Teruskan perjuangan para pahlawan, Demi bangsa kami kan berjuang</p>" +
     "</div>" +
   "</div>" +
-	  
-	// === BATAS PEMISAH HOLOGRAM 3D ===
+
+  // === BATAS PEMISAH HOLOGRAM 3D ===
   "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
     "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +

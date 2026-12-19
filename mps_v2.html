@@ -12099,7 +12099,45 @@ content: `
   ".mars-visualizer-wrap span:nth-child(12) { animation-delay: 0.35s; }" +
 "</style>" +
 
-// === BAGIAN 1: MARS PASKIBRA ===
+	  // === BAGIAN 1: MARS PURNA PASKIBRAKA INDONESIA ===
+  "<div class='paskibra-scene-card'>" +
+    "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-drumband.jpg');\"></div>" +
+    "<div class='paskibra-scene-overlay'></div>" +
+    "<div class='paskibra-scene-scan'></div>" +
+    "<div class='paskibra-scene-content'>" +
+      "<h2 style='text-align:left !important; margin-left:0 !important; margin-right:0 !important; margin-top:0 !important; margin-bottom:4px !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Mars Paskibra</h2>" +
+      
+      // === TOMBOL PLAY & AUDIO VISUALIZER ===
+      "<div class='mars-audio-box'>" +
+        "<audio id='audio-mars-ppi' src='sounds/Mars PPI.mp3' preload='none' onended=\"this.parentElement.querySelector('.mars-visualizer-wrap').style.display='none'; this.parentElement.querySelector('.mars-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='mars-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.mars-visualizer-wrap').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR MARS PPI</span>" +
+        "</button>" +
+        "<div class='mars-visualizer-wrap' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.mars-play-btn').style.display='inline-flex';\">" +
+          "<span></span><span></span><span></span><span></span><span></span><span></span>" +
+          "<span></span><span></span><span></span><span></span><span></span><span></span>" +
+        "</div>" +
+      "</div>" +
+
+      "<p>Kami Purna Paskibraka Indonesia, Di Seluruh Nusantara</p>" +
+      "<p>Kuat dan Bulat tekadku, Berbakti untuk negeriku</p>" +
+      "<p>Walau tubuhku terluka, Semangatku tetap membara</p>" +
+      "<p>Walau rintangan kan menghadang, Tabah hingga ajal menjelang</p>" +
+      "<p>Satukan langkah terus maju, Dengan tak mengenal waktu</p>" +
+      "<p>Satukan nusa dan bangsa, Menuju Indonesia Jaya</p>" +
+      "<p>Jayalah Tanah airku, Majulah Negeriku</p>" +
+      "<p style='margin-bottom:0;'>Makmurlah bangsaku, Untukmu Indonesiaku</p>" +
+    "</div>" +
+  "</div>" +
+
+  // === BATAS PEMISAH HOLOGRAM 3D ===
+  "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
+    "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
+    "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +
+    "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
+  "</div>" +
+	  
+// === BAGIAN 2: MARS PASKIBRA ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-mars-paskibra.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12153,7 +12191,7 @@ content: `
   ".mps-radar-core { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #ffffff, #ffd166 55%, #38d9e8); animation: mpsCoreBeat 0.7s ease-in-out infinite; }" +
 "</style>" +
 
-// === BAGIAN 2: MARS MPS ===
+// === BAGIAN 3: MARS MPS ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-mars-mps.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12208,7 +12246,7 @@ content: `
   ".smg-champ-viz .smg-orb:nth-child(5) { animation-delay: 0.4s; }" +
 "</style>" +
 
-// === BAGIAN 3: SEMANGAT ===
+// === BAGIAN 4: SEMANGAT ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-semangat.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12269,7 +12307,7 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 
-  // === BAGIAN 4: WAKTU MAKAN ===
+  // === BAGIAN 5: WAKTU MAKAN ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-waktu-makan.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12323,7 +12361,7 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 
-  // === BAGIAN 5: FORGET TO ME ===
+  // === BAGIAN 6: FORGET TO ME ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-forget-to-me.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12391,7 +12429,7 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 
-  // === BAGIAN 6: DIMALAM ===
+  // === BAGIAN 7: DIMALAM ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-dimalam.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12469,7 +12507,7 @@ content: `
   ".rnr-rock-viz .rnr-eq:nth-child(7) { height: 90%; animation-delay: 0.18s; }" +
 "</style>" +
 
-  // === BAGIAN 7: ROCK N ROLL PASKIBRA ===
+  // === BAGIAN 8: ROCK N ROLL PASKIBRA ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-rock-n-roll.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12531,7 +12569,7 @@ content: `
   ".tmk-harmony-viz .tmk-bar:nth-child(7) { height: 35%; animation-delay: 0.25s; }" +
 "</style>" +
 
-// === BAGIAN 8: TERIMA KASIH ===
+// === BAGIAN 9: TERIMA KASIH ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-terimakasih.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12593,7 +12631,7 @@ content: `
   ".kps-sonar-viz .kps-bar:nth-child(7) { height: 40%; animation-delay: 0.00s; }" +
 "</style>" +
 
-// === BAGIAN 9: KAPAL SELAM ===
+// === BAGIAN 10: KAPAL SELAM ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-kapalselam.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
@@ -12638,7 +12676,7 @@ content: `
 	  
 	  
 	  
-  // === BAGIAN 10: OLAHRAGA ===
+  // === BAGIAN 11: OLAHRAGA ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-olahraga.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +

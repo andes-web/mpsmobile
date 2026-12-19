@@ -12916,83 +12916,199 @@ content: `
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
 
-	  // === BAGIAN 5: RENANG ===
+	  // === STYLE KHUSUS TOMBOL & VISUALIZER (RENANG, TONG TONG, SAY HORASBAH, AMA PONDO) ===
+"<style>" +
+  // 1. RENANG (Pool Splash Ripple)
+  "@keyframes rngSplash { 0%, 100% { transform: scaleY(0.28); opacity: 0.65; } 50% { transform: scaleY(1); opacity: 1; } }" +
+  "@keyframes rngPoolGlow { 0%, 100% { border-color: #22b8cf; box-shadow: 0 0 16px rgba(34, 184, 207, 0.5), inset 0 0 10px rgba(227, 250, 252, 0.25); } 50% { border-color: #99e9f2; box-shadow: 0 0 26px rgba(56, 217, 232, 0.85), inset 0 0 14px rgba(34, 184, 207, 0.4); } }" +
+  ".rng-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".rng-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(21, 170, 191, 0.4), rgba(102, 217, 232, 0.25), rgba(10, 28, 46, 0.94)); border: 1.5px solid #22b8cf; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; text-decoration: none; box-shadow: 0 0 16px rgba(34, 184, 207, 0.45); transition: all 0.3s ease; }" +
+  ".rng-play-btn:hover { background: linear-gradient(95deg, rgba(21, 170, 191, 0.6), rgba(153, 233, 242, 0.42), rgba(14, 38, 62, 0.96)); box-shadow: 0 0 24px rgba(153, 233, 242, 0.85); transform: scale(1.03); }" +
+  ".rng-viz { display: none; align-items: center; justify-content: center; gap: 4.5px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(8, 30, 48, 0.94), rgba(12, 42, 60, 0.94)); border: 1.5px solid #22b8cf; animation: rngPoolGlow 1.2s ease-in-out infinite; cursor: pointer; }" +
+  ".rng-viz .rng-bar { width: 3.5px; height: 100%; border-radius: 99px; background: linear-gradient(to top, #0b7285, #38d9e8 55%, #e3fafc); box-shadow: 0 0 8px rgba(56, 217, 232, 0.85); animation: rngSplash 0.72s ease-in-out infinite; }" +
+  ".rng-viz .rng-bar:nth-child(1) { height: 40%; animation-delay: 0.00s; }" +
+  ".rng-viz .rng-bar:nth-child(2) { height: 75%; animation-delay: 0.14s; }" +
+  ".rng-viz .rng-bar:nth-child(3) { height: 100%; animation-delay: 0.28s; width: 4px; }" +
+  ".rng-viz .rng-bar:nth-child(4) { height: 65%; animation-delay: 0.42s; }" +
+  ".rng-viz .rng-bar:nth-child(5) { height: 95%; animation-delay: 0.28s; width: 4px; }" +
+  ".rng-viz .rng-bar:nth-child(6) { height: 70%; animation-delay: 0.14s; }" +
+  ".rng-viz .rng-bar:nth-child(7) { height: 40%; animation-delay: 0.00s; }" +
+
+  // 2. TONG TONG (Tribal Percussion Beat)
+  "@keyframes tntBeat { 0%, 100% { transform: scaleY(0.25); opacity: 0.65; } 50% { transform: scaleY(1); opacity: 1; } }" +
+  "@keyframes tntGlow { 0%, 100% { border-color: #f76707; box-shadow: 0 0 16px rgba(247, 103, 7, 0.5), inset 0 0 10px rgba(255, 212, 59, 0.2); } 50% { border-color: #ffd43b; box-shadow: 0 0 26px rgba(255, 212, 59, 0.85), inset 0 0 14px rgba(247, 103, 7, 0.4); } }" +
+  ".tnt-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".tnt-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(217, 72, 15, 0.45), rgba(255, 169, 77, 0.25), rgba(24, 18, 14, 0.94)); border: 1.5px solid #f76707; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; text-decoration: none; box-shadow: 0 0 16px rgba(247, 103, 7, 0.45); transition: all 0.3s ease; }" +
+  ".tnt-play-btn:hover { background: linear-gradient(95deg, rgba(217, 72, 15, 0.65), rgba(255, 212, 59, 0.42), rgba(34, 24, 18, 0.96)); box-shadow: 0 0 24px rgba(255, 212, 59, 0.85); transform: scale(1.03); }" +
+  ".tnt-viz { display: none; align-items: center; justify-content: center; gap: 4.5px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(36, 18, 10, 0.94), rgba(22, 16, 12, 0.94)); border: 1.5px solid #f76707; animation: tntGlow 1s ease-in-out infinite; cursor: pointer; }" +
+  ".tnt-viz .tnt-bar { width: 4px; height: 100%; border-radius: 99px; background: linear-gradient(to top, #d9480f, #ff922b 55%, #ffd43b); box-shadow: 0 0 8px rgba(255, 146, 43, 0.85); animation: tntBeat 0.55s ease-in-out infinite; }" +
+  ".tnt-viz .tnt-bar:nth-child(1) { height: 50%; animation-delay: 0.00s; }" +
+  ".tnt-viz .tnt-bar:nth-child(2) { height: 85%; animation-delay: 0.22s; }" +
+  ".tnt-viz .tnt-bar:nth-child(3) { height: 100%; animation-delay: 0.10s; }" +
+  ".tnt-viz .tnt-bar:nth-child(4) { height: 60%; animation-delay: 0.32s; }" +
+  ".tnt-viz .tnt-bar:nth-child(5) { height: 100%; animation-delay: 0.10s; }" +
+  ".tnt-viz .tnt-bar:nth-child(6) { height: 80%; animation-delay: 0.22s; }" +
+  ".tnt-viz .tnt-bar:nth-child(7) { height: 45%; animation-delay: 0.00s; }" +
+
+  // 3. SAY HORASBAH (Ulos Heritage Rhythm)
+  "@keyframes hrsPulse { 0%, 100% { transform: scaleY(0.28); opacity: 0.65; } 50% { transform: scaleY(1); opacity: 1; } }" +
+  "@keyframes hrsGlow { 0%, 100% { border-color: #e03131; box-shadow: 0 0 16px rgba(224, 49, 49, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.2); } 50% { border-color: #fcc419; box-shadow: 0 0 26px rgba(252, 196, 25, 0.85), inset 0 0 14px rgba(224, 49, 49, 0.35); } }" +
+  ".hrs-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".hrs-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(201, 42, 42, 0.48), rgba(252, 196, 25, 0.22), rgba(16, 16, 20, 0.94)); border: 1.5px solid #e03131; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; text-decoration: none; box-shadow: 0 0 16px rgba(224, 49, 49, 0.45); transition: all 0.3s ease; }" +
+  ".hrs-play-btn:hover { background: linear-gradient(95deg, rgba(201, 42, 42, 0.68), rgba(252, 196, 25, 0.4), rgba(24, 24, 30, 0.96)); box-shadow: 0 0 24px rgba(252, 196, 25, 0.85); transform: scale(1.03); }" +
+  ".hrs-viz { display: none; align-items: center; justify-content: center; gap: 4.5px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(32, 10, 12, 0.94), rgba(18, 18, 22, 0.94)); border: 1.5px solid #e03131; animation: hrsGlow 1.15s ease-in-out infinite; cursor: pointer; }" +
+  ".hrs-viz .hrs-bar { width: 3.5px; height: 100%; border-radius: 99px; background: linear-gradient(to top, #c92a2a, #ffffff 55%, #fcc419); box-shadow: 0 0 8px rgba(224, 49, 49, 0.85); animation: hrsPulse 0.68s ease-in-out infinite; }" +
+  ".hrs-viz .hrs-bar:nth-child(1) { height: 40%; animation-delay: 0.00s; }" +
+  ".hrs-viz .hrs-bar:nth-child(2) { height: 70%; animation-delay: 0.12s; }" +
+  ".hrs-viz .hrs-bar:nth-child(3) { height: 95%; animation-delay: 0.24s; }" +
+  ".hrs-viz .hrs-bar:nth-child(4) { height: 100%; animation-delay: 0.36s; width: 4px; }" +
+  ".hrs-viz .hrs-bar:nth-child(5) { height: 95%; animation-delay: 0.24s; }" +
+  ".hrs-viz .hrs-bar:nth-child(6) { height: 70%; animation-delay: 0.12s; }" +
+  ".hrs-viz .hrs-bar:nth-child(7) { height: 40%; animation-delay: 0.00s; }" +
+
+  // 4. AMA PONDO (Energetic Chant Pulse)
+  "@keyframes ampChant { 0%, 100% { transform: scaleY(0.25); opacity: 0.65; } 50% { transform: scaleY(1); opacity: 1; } }" +
+  "@keyframes ampGlow { 0%, 100% { border-color: #cc5de8; box-shadow: 0 0 16px rgba(204, 93, 232, 0.5), inset 0 0 10px rgba(56, 217, 232, 0.25); } 50% { border-color: #38d9e8; box-shadow: 0 0 26px rgba(56, 217, 232, 0.85), inset 0 0 14px rgba(204, 93, 232, 0.4); } }" +
+  ".amp-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".amp-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(174, 62, 201, 0.45), rgba(56, 217, 232, 0.25), rgba(18, 14, 38, 0.94)); border: 1.5px solid #cc5de8; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; text-decoration: none; box-shadow: 0 0 16px rgba(204, 93, 232, 0.45); transition: all 0.3s ease; }" +
+  ".amp-play-btn:hover { background: linear-gradient(95deg, rgba(174, 62, 201, 0.65), rgba(56, 217, 232, 0.42), rgba(26, 20, 52, 0.96)); box-shadow: 0 0 24px rgba(56, 217, 232, 0.85); transform: scale(1.03); }" +
+  ".amp-viz { display: none; align-items: center; justify-content: center; gap: 4.5px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(28, 12, 42, 0.94), rgba(12, 26, 46, 0.94)); border: 1.5px solid #cc5de8; animation: ampGlow 1.05s ease-in-out infinite; cursor: pointer; }" +
+  ".amp-viz .amp-bar { width: 4px; height: 100%; border-radius: 99px; background: linear-gradient(to top, #9c36b5, #f06595 50%, #38d9e8); box-shadow: 0 0 8px rgba(204, 93, 232, 0.85); animation: ampChant 0.52s ease-in-out infinite; }" +
+  ".amp-viz .amp-bar:nth-child(1) { height: 55%; animation-delay: 0.00s; }" +
+  ".amp-viz .amp-bar:nth-child(2) { height: 90%; animation-delay: 0.20s; }" +
+  ".amp-viz .amp-bar:nth-child(3) { height: 70%; animation-delay: 0.08s; }" +
+  ".amp-viz .amp-bar:nth-child(4) { height: 100%; animation-delay: 0.28s; }" +
+  ".amp-viz .amp-bar:nth-child(5) { height: 75%; animation-delay: 0.14s; }" +
+  ".amp-viz .amp-bar:nth-child(6) { height: 95%; animation-delay: 0.24s; }" +
+  ".amp-viz .amp-bar:nth-child(7) { height: 50%; animation-delay: 0.04s; }" +
+"</style>" +
+
+// === BAGIAN 5: RENANG ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-renang.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin:0 0 15px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Renang</h2>" +
+      "<h2 style='text-align:left !important; margin:0 0 4px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Renang</h2>" +
+
+      // === TOMBOL PLAY MP3 LOKAL & POOL SPLASH RIPPLE VISUALIZER ===
+      "<div class='rng-audio-box'>" +
+        "<audio id='audio-renang' src='sounds/Renang.mp3' preload='none' onended=\"this.parentElement.querySelector('.rng-viz').style.display='none'; this.parentElement.querySelector('.rng-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='rng-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.rng-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR RENANG</span>" +
+        "</button>" +
+        "<div class='rng-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.rng-play-btn').style.display='inline-flex';\">" +
+          "<span class='rng-bar'></span><span class='rng-bar'></span><span class='rng-bar'></span><span class='rng-bar'></span><span class='rng-bar'></span><span class='rng-bar'></span><span class='rng-bar'></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Renang 2x, Dikolam renang</p>" +
       "<p>Hari Panas, Hari Dingin</p>" +
-	  "<p>Dikolam renang</p>" +
+      "<p>Dikolam renang</p>" +
       "<p>Gaya Katak, dan Gaya Punggung</p>" +
       "<p style='margin-bottom:0;'>Aduh senangnya berenang dikolam renang</p>" +
     "</div>" +
-   "</div>" +
-	  
+  "</div>" +
+
   // === BATAS PEMISAH HOLOGRAM 3D ===
   "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
     "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
-	  
+
 // === BAGIAN 6: TONG TONG ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-tong-tong.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin:0 0 15px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Tong tong</h2>" +
+      "<h2 style='text-align:left !important; margin:0 0 4px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Tong tong</h2>" +
+
+      // === TOMBOL PLAY MP3 LOKAL & TRIBAL PERCUSSION BEAT VISUALIZER ===
+      "<div class='tnt-audio-box'>" +
+        "<audio id='audio-tongtong' src='sounds/Tong tong.mp3' preload='none' onended=\"this.parentElement.querySelector('.tnt-viz').style.display='none'; this.parentElement.querySelector('.tnt-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='tnt-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.tnt-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR TONG TONG</span>" +
+        "</button>" +
+        "<div class='tnt-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.tnt-play-btn').style.display='inline-flex';\">" +
+          "<span class='tnt-bar'></span><span class='tnt-bar'></span><span class='tnt-bar'></span><span class='tnt-bar'></span><span class='tnt-bar'></span><span class='tnt-bar'></span><span class='tnt-bar'></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Tong tong 2x, pagitong gitong</p>" +
       "<p>Are mage gebote, kotela masuta</p>" +
       "<p style='margin-bottom:0;'>Masuta, masasuta</p>" +
     "</div>" +
   "</div>" +
-	  
-// === BATAS PEMISAH HOLOGRAM 3D ===
+
+  // === BATAS PEMISAH HOLOGRAM 3D ===
   "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
     "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
   "</div>" +
-	  
+
 // === BAGIAN 7: SAY HORASBAH ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-horas.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin:0 0 15px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Say Horasbah</h2>" +
+      "<h2 style='text-align:left !important; margin:0 0 4px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Say Horasbah</h2>" +
+
+      // === TOMBOL PLAY MP3 LOKAL & ULOS HERITAGE RHYTHM VISUALIZER ===
+      "<div class='hrs-audio-box'>" +
+        "<audio id='audio-horasbah' src='sounds/Say Horasbah.mp3' preload='none' onended=\"this.parentElement.querySelector('.hrs-viz').style.display='none'; this.parentElement.querySelector('.hrs-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='hrs-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.hrs-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR SAY HORASBAH</span>" +
+        "</button>" +
+        "<div class='hrs-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.hrs-play-btn').style.display='inline-flex';\">" +
+          "<span class='hrs-bar'></span><span class='hrs-bar'></span><span class='hrs-bar'></span><span class='hrs-bar'></span><span class='hrs-bar'></span><span class='hrs-bar'></span><span class='hrs-bar'></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Say Horasbah, Sineger sineger</p>" +
       "<p>Agen nagen, sibual buale</p>" +
-	  "<p>Tuk Siantar, Tuk Sipirok</p>" +
+      "<p>Tuk Siantar, Tuk Sipirok</p>" +
       "<p>Padang Panjang, Fort de Kock</p>" +
       "<p style='margin-bottom:0;'>Say Horasbah, Sineger sineger</p>" +
     "</div>" +
-   "</div>" +
-	  
+  "</div>" +
+
   // === BATAS PEMISAH HOLOGRAM 3D ===
   "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
     "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, #38d9e8, transparent);'></span>" +
-  "</div>" +	  
-	  
-  // === BAGIAN 8: AMA PONDO ===
+  "</div>" +
+
+// === BAGIAN 8: AMA PONDO ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-ama-pondo.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin:0 0 15px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Ama Pondo</h2>" +
+      "<h2 style='text-align:left !important; margin:0 0 4px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Ama Pondo</h2>" +
+
+      // === TOMBOL PLAY MP3 LOKAL & ENERGETIC CHANT PULSE VISUALIZER ===
+      "<div class='amp-audio-box'>" +
+        "<audio id='audio-amapondo' src='sounds/Ama Pondo.mp3' preload='none' onended=\"this.parentElement.querySelector('.amp-viz').style.display='none'; this.parentElement.querySelector('.amp-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='amp-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.amp-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR AMA PONDO</span>" +
+        "</button>" +
+        "<div class='amp-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.amp-play-btn').style.display='inline-flex';\">" +
+          "<span class='amp-bar'></span><span class='amp-bar'></span><span class='amp-bar'></span><span class='amp-bar'></span><span class='amp-bar'></span><span class='amp-bar'></span><span class='amp-bar'></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>Ama Pondo 2x, Jibo Em Ahh, Aya Mudo Mugambo</p>" +
       "<p>Jii Lele mah Pujiyamah, Jibo Em Ahh, Aya Mudo Mugambo</p>" +
-	  "<p>Tu, wa, ga, pat</p>" +
+      "<p>Tu, wa, ga, pat</p>" +
       "<p>Aya Salele Bukele, Aya Mudo Mugambo</p>" +
       "<p style='margin-bottom:0;'>Aya Awewe Bukele, Aya Mudo Mugambo</p>" +
     "</div>" +
+  "</div>" +
   "</div>"
 },
       {

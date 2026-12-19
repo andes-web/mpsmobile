@@ -12685,21 +12685,57 @@ content: `
     "@media (max-width: 680px) { .paskibra-scene-content { max-width: 100%; } .paskibra-scene-overlay { background: linear-gradient(180deg, rgba(8, 22, 42, 0.72) 0%, rgba(8, 22, 42, 0.58) 70%, rgba(8, 22, 42, 0.42) 100%); } .paskibra-scene-bg { background-position: center bottom; } }" +
   "</style>" +
 
-  // === BAGIAN 1: DOLEWAK ===
+  // === STYLE KHUSUS TOMBOL & PLAYFUL SUNDA DODOL BOUNCE VISUALIZER (DOLEWAK) ===
+"<style>" +
+  "@keyframes dlwBounce { 0%, 100% { transform: scaleY(0.28); opacity: 0.65; } 50% { transform: scaleY(1); opacity: 1; } }" +
+  "@keyframes dlwDodolGlow { 0%, 100% { border-color: #ff922b; box-shadow: 0 0 16px rgba(255, 146, 43, 0.5), inset 0 0 10px rgba(56, 217, 232, 0.25); } 50% { border-color: #ffd43b; box-shadow: 0 0 26px rgba(255, 212, 59, 0.8), inset 0 0 14px rgba(255, 146, 43, 0.4); } }" +
+  ".dlw-audio-box { margin: 12px 0 18px; display: inline-flex; align-items: center; }" +
+  ".dlw-play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: linear-gradient(95deg, rgba(230, 119, 0, 0.4), rgba(255, 212, 59, 0.25), rgba(14, 30, 60, 0.94)); border: 1.5px solid #ff922b; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; cursor: pointer; text-decoration: none; box-shadow: 0 0 16px rgba(255, 146, 43, 0.45); transition: all 0.3s ease; }" +
+  ".dlw-play-btn:hover { background: linear-gradient(95deg, rgba(230, 119, 0, 0.6), rgba(255, 212, 59, 0.42), rgba(20, 40, 78, 0.96)); box-shadow: 0 0 24px rgba(255, 212, 59, 0.85); transform: scale(1.03); }" +
+  ".dlw-dodol-viz { display: none; align-items: center; justify-content: center; gap: 4.5px; height: 36px; padding: 6px 20px; border-radius: 999px; background: linear-gradient(90deg, rgba(36, 22, 10, 0.94), rgba(14, 28, 44, 0.94)); border: 1.5px solid #ff922b; animation: dlwDodolGlow 1.15s ease-in-out infinite; cursor: pointer; }" +
+  ".dlw-dodol-viz .dlw-bar { width: 4px; height: 100%; border-radius: 99px; background: linear-gradient(to top, #e67700, #ffd43b 55%, #38d9e8); box-shadow: 0 0 8px rgba(255, 146, 43, 0.85); animation: dlwBounce 0.6s ease-in-out infinite; }" +
+  ".dlw-dodol-viz .dlw-bar:nth-child(1) { height: 45%; animation-delay: 0.00s; }" +
+  ".dlw-dodol-viz .dlw-bar:nth-child(2) { height: 80%; animation-delay: 0.14s; }" +
+  ".dlw-dodol-viz .dlw-bar:nth-child(3) { height: 100%; animation-delay: 0.28s; }" +
+  ".dlw-dodol-viz .dlw-bar:nth-child(4) { height: 65%; animation-delay: 0.42s; }" +
+  ".dlw-dodol-viz .dlw-bar:nth-child(5) { height: 95%; animation-delay: 0.28s; }" +
+  ".dlw-dodol-viz .dlw-bar:nth-child(6) { height: 75%; animation-delay: 0.14s; }" +
+  ".dlw-dodol-viz .dlw-bar:nth-child(7) { height: 40%; animation-delay: 0.00s; }" +
+"</style>" +
+
+// === BAGIAN 1: DOLEWAK ===
   "<div class='paskibra-scene-card'>" +
     "<div class='paskibra-scene-bg' style=\"background-image: url('images/bg-dolewak.jpg');\"></div>" +
     "<div class='paskibra-scene-overlay'></div>" +
     "<div class='paskibra-scene-scan'></div>" +
     "<div class='paskibra-scene-content'>" +
-      "<h2 style='text-align:left !important; margin:0 0 15px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Dolewak</h2>" +
+      "<h2 style='text-align:left !important; margin:0 0 4px 0 !important; color:#38d9e8; text-shadow:0 0 12px rgba(56,217,232,0.85), 0 2px 6px rgba(0,0,0,0.9);'>Dolewak</h2>" +
+
+      // === TOMBOL PLAY MP3 LOKAL & PLAYFUL SUNDA DODOL BOUNCE VISUALIZER ===
+      "<div class='dlw-audio-box'>" +
+        "<audio id='audio-dolewak' src='sounds/Dolewak.mp3' preload='none' onended=\"this.parentElement.querySelector('.dlw-dodol-viz').style.display='none'; this.parentElement.querySelector('.dlw-play-btn').style.display='inline-flex';\"></audio>" +
+        "<button type='button' class='dlw-play-btn' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.play(); this.style.display='none'; box.querySelector('.dlw-dodol-viz').style.display='inline-flex';\">" +
+          "<span>▶</span><span>PUTAR DOLEWAK</span>" +
+        "</button>" +
+        "<div class='dlw-dodol-viz' title='Klik untuk menjeda musik' onclick=\"var box=this.parentElement; var aud=box.querySelector('audio'); aud.pause(); this.style.display='none'; box.querySelector('.dlw-play-btn').style.display='inline-flex';\">" +
+          "<span class='dlw-bar'></span>" +
+          "<span class='dlw-bar'></span>" +
+          "<span class='dlw-bar'></span>" +
+          "<span class='dlw-bar'></span>" +
+          "<span class='dlw-bar'></span>" +
+          "<span class='dlw-bar'></span>" +
+          "<span class='dlw-bar'></span>" +
+        "</div>" +
+      "</div>" +
+
       "<p>DOL LEWAK nincak waduk</p>" +
       "<p>Duka waduk saha</p>" +
       "<p>Waduk haneut keneh</p>" +
       "<p style='margin-bottom:0;'>Santri mawa dodol</p>" +
     "</div>" +
   "</div>" +
-	  
- // === BATAS PEMISAH HOLOGRAM 3D ===
+
+  // === BATAS PEMISAH HOLOGRAM 3D ===
   "<div style='display:flex; align-items:center; gap:12px; margin:35px 0; color:#38d9e8;'>" +
     "<span style='flex:1; height:1px; background:linear-gradient(90deg, transparent, #38d9e8);'></span>" +
     "<span style='font-size:18px; text-shadow:0 0 12px #38d9e8; letter-spacing:4px;'>❖ ✦ ❖</span>" +

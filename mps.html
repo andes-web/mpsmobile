@@ -13563,6 +13563,23 @@ content: `
   }
   ];
 
+// === MOBILE/SHARED NAV FIX: tambahkan KIDUNG sebagai submenu terakhir BINTUR ===
+// Item KIDUNG utama tetap dipertahankan; submenu ini memakai konten KIDUNG yang sama.
+const binturMenuItem = jurlamChildren.find(item => item.title.trim().toUpperCase() === "BINTUR");
+const kidungMenuItem = jurlamChildren.find(item => item.title.trim().toUpperCase() === "KIDUNG");
+if (binturMenuItem && kidungMenuItem) {
+  if (!Array.isArray(binturMenuItem.children)) binturMenuItem.children = [];
+  const kidungAlreadyInBintur = binturMenuItem.children.some(child =>
+    (child.title || "").trim().toUpperCase() === "KIDUNG"
+  );
+  if (!kidungAlreadyInBintur) {
+    binturMenuItem.children.push({
+      title: "Kidung",
+      content: kidungMenuItem.content || ""
+    });
+  }
+}
+
 const sidebar=document.getElementById('sidebar-left');
 const content=document.getElementById('content');
 function showContent(title, html){content.innerHTML=`<h2>${title}</h2>`+html;}
